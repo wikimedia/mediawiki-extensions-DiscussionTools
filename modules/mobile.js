@@ -1,3 +1,7 @@
+/**
+ * @module mobile
+ */
+
 let newTopicButton, ledeSectionDialog;
 let viewportScrollContainer = null;
 let wasKeyboardOpen = null;
@@ -7,6 +11,9 @@ const isIos = /ipad|iphone|ipod/i.test( navigator.userAgent );
 
 $( document.body ).toggleClass( 'ext-discussiontools-init-ios', isIos );
 
+/**
+ * Toggle the body class for the on-screen keyboard when the viewport changes
+ */
 function onViewportChange() {
 	let isKeyboardOpen;
 
@@ -24,6 +31,11 @@ function onViewportChange() {
 	wasKeyboardOpen = isKeyboardOpen;
 }
 
+/**
+ * Initialize mobile-specific features
+ *
+ * @param {jQuery} $container Page container
+ */
 function init( $container ) {
 	// For compatibility with MobileWebUIActionsTracking logging (T295490)
 	$container.find( '.section-heading' ).attr( 'data-event-name', 'talkpage.section' );

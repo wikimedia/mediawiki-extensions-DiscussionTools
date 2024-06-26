@@ -22,7 +22,7 @@ OO.initClass( ThreadItemSet );
  *
  * @param {Array} threads Hash object
  * @param {HTMLElement} rootNode
- * @param {mw.dt.Parser} parser
+ * @param {Parser} parser
  * @return {ThreadItemSet}
  */
 ThreadItemSet.static.newFromJSON = function ( threads, rootNode, parser ) {

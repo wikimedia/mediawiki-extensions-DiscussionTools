@@ -29,7 +29,9 @@ function CommentItem( level, range, signatureRanges, timestampRanges, timestamp,
 	this.displayName = displayName || null;
 
 	/**
-	 * @member {ThreadItem} Parent thread item
+	 * Parent thread item
+	 *
+	 * @property {ThreadItem} parent
 	 */
 	this.parent = null;
 }

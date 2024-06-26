@@ -1,5 +1,14 @@
+/**
+ * @module permalinks
+ */
+
 const clientUtils = require( './clientUtils.js' );
 
+/**
+ * Set up handlers to copy permalinks when timestamp links are clicked
+ *
+ * @param {jQuery} $pageContainer Page container
+ */
 function init( $pageContainer ) {
 	$pageContainer.find( '.ext-discussiontools-init-timestamplink' ).on( 'click', ( e ) => {
 		if ( !clientUtils.isUnmodifiedLeftClick( e ) ) {
@@ -15,6 +24,11 @@ function init( $pageContainer ) {
 	} ).attr( 'data-event-name', 'discussiontools.permalink-copied' );
 }
 
+/**
+ * Copy a link to the clipboard and show a notification
+ *
+ * @param {string} link
+ */
 function copyLink( link ) {
 	const $win = $( window );
 	const scrollTop = $win.scrollTop();
@@ -62,6 +76,12 @@ function copyLink( link ) {
 	}, 1000 );
 }
 
+/**
+ * Percent-decode a URL, if possible
+ *
+ * @param {string} link
+ * @return {string} Decoded URL, or the original URL if it can't be decoded
+ */
 function safeDecode( link ) {
 	// Try to percent-decode the URL, so that non-Latin characters don't look so ugly (T357021)
 	try {

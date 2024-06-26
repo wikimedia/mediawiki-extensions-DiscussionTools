@@ -3,6 +3,7 @@
 	"name": "DiscussionTools",
 	"version": "0.0.0",
 	"scripts": {
+		"doc": "jsdoc -c jsdoc.json",
 		"minify:svg": "svgo --config=.svgo.config.mjs --quiet --recursive --folder ./modules",
 		"test": "grunt test"
 	},
@@ -13,6 +14,7 @@
 		"grunt-eslint": "26.0.0",
 		"grunt-stylelint": "0.21.0",
 		"grunt-tyops": "0.1.1",
+		"jsdoc-wmf-theme": "1.3.1",
 		"stylelint-config-wikimedia": "0.20.0",
 		"svgo": "4.1.0"
 	}

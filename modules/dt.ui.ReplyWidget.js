@@ -15,7 +15,7 @@ require( './AbandonTopicDialog.js' );
 /**
  * DiscussionTools ReplyWidget class
  *
- * @class mw.dt.ReplyWidget
+ * @class ReplyWidget
  * @extends OO.ui.Widget
  * @constructor
  * @param {CommentController} commentController Comment controller
@@ -338,32 +338,32 @@ OO.inheritClass( ReplyWidget, OO.ui.Widget );
 /**
  * The widget has been torn down
  *
- * @event teardown
- * @param string mode Teardown mode. See #teardown.
+ * @event ReplyWidget#teardown
+ * @param {string} mode Teardown mode. See ReplyWidget#teardown.
  */
 
 /**
  * The widget has had contents cleared
  *
- * @event clear
+ * @event ReplyWidget#clear
  */
 
 /**
  * Auto save storage has been cleared for the widget
  *
- * @event clearStorage
+ * @event ReplyWidget#clearStorage
  */
 
 /**
  * The 'Reload page' button in the widget was clicked
  *
- * @event reloadPage
+ * @event ReplyWidget#reloadPage
  */
 
 /**
  * The reply widget is submitted
  *
- * @event submit
+ * @event ReplyWidget#submit
  */
 
 /* Methods */
@@ -485,6 +485,11 @@ ReplyWidget.prototype.onIntersection = function ( entries ) {
 	}
 };
 
+/**
+ * Set the pending state, which makes the widget read-only
+ *
+ * @param {boolean} pending
+ */
 ReplyWidget.prototype.setPending = function ( pending ) {
 	this.pending = pending;
 	if ( pending ) {
@@ -513,12 +518,20 @@ ReplyWidget.prototype.setLoadingError = function ( code, data ) {
 	this.modeTabSelect.toggle( false );
 };
 
+/**
+ * Save the edit mode as a user preference
+ *
+ * @param {string} mode 'source' or 'visual'
+ */
 ReplyWidget.prototype.saveEditMode = function ( mode ) {
 	controller.getApi().saveOption( 'discussiontools-editmode', mode ).then( () => {
 		mw.user.options.set( 'discussiontools-editmode', mode );
 	} );
 };
 
+/**
+ * Handle click events on the 'Advanced' toggle
+ */
 ReplyWidget.prototype.onAdvancedToggleClick = function () {
 	const showAdvanced = !this.showAdvanced;
 	mw.track( 'visualEditorFeatureUse', {
@@ -556,6 +569,11 @@ ReplyWidget.prototype.onAdvancedToggleClick = function () {
 	}
 };
 
+/**
+ * Show or hide the 'Advanced' options
+ *
+ * @param {boolean} [showAdvanced] Show the options. Toggle them if not set.
+ */
 ReplyWidget.prototype.toggleAdvanced = function ( showAdvanced ) {
 	this.showAdvanced = showAdvanced === undefined ? !this.showAdvanced : showAdvanced;
 	this.advanced.toggle( !!this.showAdvanced );
@@ -564,18 +582,34 @@ ReplyWidget.prototype.toggleAdvanced = function ( showAdvanced ) {
 	this.storage.set( 'showAdvanced', this.showAdvanced ? '1' : '' );
 };
 
+/**
+ * Show the warning that Enter does not submit the comment
+ */
 ReplyWidget.prototype.showEnterWarning = function () {
 	this.enterWarning.toggle( true );
 };
 
+/**
+ * Handle change events from the edit summary input
+ */
 ReplyWidget.prototype.onEditSummaryChange = function () {
 	this.commentController.storeEditSummary();
 };
 
+/**
+ * Get the edit summary
+ *
+ * @return {string}
+ */
 ReplyWidget.prototype.getEditSummary = function () {
 	return this.editSummaryInput.getValue();
 };
 
+/**
+ * Handle choose events from the mode tabs
+ *
+ * @param {OO.ui.OptionWidget} option
+ */
 ReplyWidget.prototype.onModeTabSelectChoose = function ( option ) {
 	const mode = option.getData();
 
@@ -595,6 +629,12 @@ ReplyWidget.prototype.onModeTabSelectChoose = function ( option ) {
 	} );
 };
 
+/**
+ * Switch to a different edit mode
+ *
+ * @param {string} mode 'source' or 'visual'
+ * @return {jQuery.Promise} Resolves when the switch is complete, rejects if the mode does not change
+ */
 ReplyWidget.prototype.switch = function ( mode ) {
 	if ( mode === this.getMode() ) {
 		return $.Deferred().reject().promise();
@@ -983,6 +1023,11 @@ ReplyWidget.prototype.onPageHide = function () {
 	} );
 };
 
+/**
+ * Show or hide the error that the parent comment was removed
+ *
+ * @param {boolean} parentRemoved
+ */
 ReplyWidget.prototype.updateParentRemovedError = function ( parentRemoved ) {
 	if ( !parentRemoved ) {
 		if ( this.parentRemovedErrorMessage ) {
@@ -1098,7 +1143,7 @@ ReplyWidget.prototype.createErrorMessage = function ( message ) {
 /**
  * Handle clicks on the reply button
  *
- * @fires submit
+ * @fires ReplyWidget#submit
  */
 ReplyWidget.prototype.onReplyClick = function () {
 	if ( this.pending || this.isEmpty() || this.loadingFailed ) {
@@ -1178,7 +1223,6 @@ ReplyWidget.prototype.setSaveFailureCaptcha = function ( captchaData ) {
  *
  * @param {Object} [captchaData] If the failure was due to a CAPTCHA failure,
  *   then this should be the value of the `captcha` key in the API response
- * @return {void}
  */
 ReplyWidget.prototype.updateCaptchaForFailure = function ( captchaData ) {
 	if ( captchaData ) {

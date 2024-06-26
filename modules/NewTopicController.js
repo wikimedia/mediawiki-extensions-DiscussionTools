@@ -5,6 +5,9 @@ const
 /**
  * Handles setup, save and teardown of new topic widget
  *
+ * @class
+ * @extends CommentController
+ * @constructor
  * @param {jQuery} $pageContainer Page container
  * @param {HeadingItem} threadItem
  * @param {ThreadItemSet} threadItemSet
@@ -180,6 +183,9 @@ NewTopicController.prototype.onReplyWidgetClearStorage = function () {
 	} );
 };
 
+/**
+ * @inheritdoc
+ */
 NewTopicController.prototype.storeEditSummary = function () {
 	this.replyWidgetPromise.then( ( replyWidget ) => {
 		const currentSummary = replyWidget.editSummaryInput.getValue();

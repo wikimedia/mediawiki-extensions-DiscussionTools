@@ -1,0 +1,49 @@
+{
+	"opts": {
+		"encoding": "utf8",
+		"destination": "docs",
+		"package": "package.json",
+		"readme": "README.md",
+		"pedantic": false,
+		"private": true,
+		"recurse": true,
+		"template": "node_modules/jsdoc-wmf-theme",
+		"class-hierarchy": {
+			"showList": true
+		}
+	},
+	"plugins": [
+		"node_modules/jsdoc-wmf-theme/plugins/default"
+	],
+	"source": {
+		"include": [ "modules" ],
+		"exclude": [ "modules/lib" ]
+	},
+	"templates": {
+		"cleverLinks": true,
+		"default": {
+			"useLongnameInNav": true
+		},
+		"wmf": {
+			"maintitle": "DiscussionTools",
+			"hideSections": [ "Events" ],
+			"repository": "https://gerrit.wikimedia.org/g/mediawiki/extensions/DiscussionTools/",
+			"prefixMap": {
+				"ve.": "https://doc.wikimedia.org/visualeditor-standalone/master/{type}.html",
+				"ve.dm.MW": "https://doc.wikimedia.org/VisualEditor/master/js/{type}.html",
+				"ve.ce.MW": "https://doc.wikimedia.org/VisualEditor/master/js/{type}.html",
+				"ve.ui.MW": "https://doc.wikimedia.org/VisualEditor/master/js/{type}.html",
+				"ve.init.mw.": "https://doc.wikimedia.org/VisualEditor/master/js/{type}.html",
+				"mw.libs.ve.": "https://doc.wikimedia.org/VisualEditor/master/js/{type}.html",
+				"mw.": "https://doc.wikimedia.org/mediawiki-core/master/js/{type}.html",
+				"mw.dt": true
+			},
+			"linkMap": {
+				"module:mediawiki.storage~SafeStorage": "https://doc.wikimedia.org/mediawiki-core/master/js/module-mediawiki.storage-SafeStorage.html",
+				"mw.libs.ve.targetLoader.createCheckboxFields": "https://doc.wikimedia.org/VisualEditor/master/js/mw.libs.ve.targetLoader.html#.createCheckboxFields",
+				"mw.libs.confirmEdit.CaptchaWidget": "https://gerrit.wikimedia.org/g/mediawiki/extensions/ConfirmEdit/+/HEAD/resources/libs/ext.confirmEdit.CaptchaWidget.js",
+				"moment": "https://momentjs.com/docs/#/parsing/"
+			}
+		}
+	}
+}

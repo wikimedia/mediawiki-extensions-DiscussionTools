@@ -16,7 +16,7 @@ const
  * Utilities for detecting and parsing components of discussion pages: signatures, timestamps,
  * comments and threads.
  *
- * @class mw.dt.Parser
+ * @class Parser
  * @param {Array} data Language-specific data to be used for parsing
  * @constructor
  */
@@ -28,6 +28,8 @@ function Parser( data ) {
  * How far backwards we look for a signature associated with a timestamp before giving up.
  * Note that this is not a hard limit on the length of signatures we detect.
  *
+ * @memberof Parser
+ * @private
  * @constant {number}
  */
 const SIGNATURE_SCAN_LIMIT = 100;
@@ -233,7 +235,7 @@ Parser.prototype.getTimestampRegexp = function ( contLangVariant, format, digits
  * @param {string} localTimezone Local timezone IANA name, e.g. `America/New_York`
  * @param {Object.<string,string>} tzAbbrs Map of localised timezone abbreviations to IANA abbreviations
  *   for the local timezone, e.g. `{EDT: "EDT", EST: "EST"}`
- * @return {TimestampParser} Timestamp parser function
+ * @return {Parser.TimestampParser} Timestamp parser function
  */
 Parser.prototype.getTimestampParser = function ( contLangVariant, format, digits, localTimezone, tzAbbrs ) {
 	const matchingGroups = [];
@@ -301,6 +303,7 @@ Parser.prototype.getTimestampParser = function ( contLangVariant, format, digits
 
 	/**
 	 * @typedef {function(Array):moment} TimestampParser
+	 * @memberof Parser
 	 */
 
 	/**
@@ -445,7 +448,7 @@ Parser.prototype.getLocalTimestampRegexps = function () {
  * This calls #getTimestampParser with predefined data for the current wiki.
  *
  * @private
- * @return {TimestampParser[]} Timestamp parser functions
+ * @return {Parser.TimestampParser[]} Timestamp parser functions
  */
 Parser.prototype.getLocalTimestampParsers = function () {
 	return Object.keys( this.data.dateFormat ).map( ( contLangVariant ) => this.getTimestampParser(
@@ -461,6 +464,8 @@ Parser.prototype.getLocalTimestampParsers = function () {
  * Callback for document.createTreeWalker that will skip over nodes where we don't want to detect
  * comments (or section headings).
  *
+ * @memberof Parser
+ * @private
  * @param {Node} node
  * @return {number} Appropriate NodeFilter constant
  */
@@ -819,6 +824,8 @@ Parser.prototype.nextInterestingLeafNode = function ( node ) {
 };
 
 /**
+ * @memberof Parser
+ * @private
  * @param {Node[]} sigNodes
  * @param {Object} match
  * @param {Text} node

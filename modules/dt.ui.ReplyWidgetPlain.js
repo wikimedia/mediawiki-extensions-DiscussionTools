@@ -3,8 +3,8 @@ const utils = require( 'ext.discussionTools.init' ).utils;
 /**
  * DiscussionTools ReplyWidgetPlain class
  *
- * @class mw.dt.ReplyWidgetPlain
- * @extends mw.dt.ReplyWidget
+ * @class ReplyWidgetPlain
+ * @extends ReplyWidget
  * @constructor
  * @param {CommentController} commentController
  * @param {CommentDetails} commentDetails

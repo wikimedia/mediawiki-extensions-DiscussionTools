@@ -1,4 +1,8 @@
 /**
+ * @module overflowMenu
+ */
+
+/**
  * Build an overflow menu button and items for display adjacent to heading and comment thread items.
  *
  * The OOUI buttons are not infused at init: on a long talk page that's hundreds

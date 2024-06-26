@@ -1,3 +1,7 @@
+/**
+ * @module utils
+ */
+
 'use strict';
 /* global $:off */
 
@@ -478,7 +482,10 @@ function linearWalk( node, callback ) {
 /**
  * Like #linearWalk, but it goes backwards.
  *
- * @inheritdoc #linearWalk
+ * @param {Node} node Node to start at
+ * @param {Function} callback Function accepting two arguments: `event` ('enter' or 'leave') and
+ *     `node` (DOMNode)
+ * @return {any} Final return value of the callback
  */
 function linearWalkBackwards( node, callback ) {
 	let

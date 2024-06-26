@@ -1,3 +1,10 @@
+/**
+ * Tool to insert a username mention
+ *
+ * @class
+ * @extends ve.ui.Tool
+ * @constructor
+ */
 function MWUsernameCompletionTool() {
 	// Parent constructor
 	MWUsernameCompletionTool.super.apply( this, arguments );

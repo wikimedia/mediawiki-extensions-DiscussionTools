@@ -1,3 +1,7 @@
+/**
+ * @module modifier
+ */
+
 'use strict';
 /* global $:off */
 

@@ -31,6 +31,9 @@ CeMWPingNode.static.tagName = 'span';
 
 CeMWPingNode.static.deleteCommandName = 'insertAndOpenMWUsernameCompletions';
 
+/**
+ * @inheritdoc
+ */
 CeMWPingNode.static.getDescription = function ( model ) {
 	return model.getAttribute( 'user' );
 };

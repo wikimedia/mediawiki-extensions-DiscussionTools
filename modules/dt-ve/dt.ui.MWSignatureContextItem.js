@@ -1,3 +1,10 @@
+/**
+ * Context item for the signature node
+ *
+ * @class
+ * @extends ve.ui.MWSignatureContextItem
+ * @constructor
+ */
 function DtUiMWSignatureContextItem() {
 	// Parent constructor
 	DtUiMWSignatureContextItem.super.apply( this, arguments );
@@ -12,7 +19,12 @@ DtUiMWSignatureContextItem.static.modelClasses = [ require( './dt.dm.MWSignature
 DtUiMWSignatureContextItem.static.label =
 	OO.ui.deferMsg( 'discussiontools-replywidget-signature-title' );
 
-// Get the formatted, localized, platform-specific shortcut key for the given command
+/**
+ * Get the formatted, localized, platform-specific shortcut key for the given command
+ *
+ * @param {string} commandName
+ * @return {jQuery}
+ */
 DtUiMWSignatureContextItem.prototype.getShortcutKey = function ( commandName ) {
 	// Adapted from ve.ui.CommandHelpDialog.prototype.initialize
 	const commandInfo = ve.ui.commandHelpRegistry.lookup( commandName );
@@ -23,7 +35,9 @@ DtUiMWSignatureContextItem.prototype.getShortcutKey = function ( commandName ) {
 	return $shortcut;
 };
 
-// Add a description saying that typing a signature is not needed here
+/**
+ * @inheritdoc
+ */
 DtUiMWSignatureContextItem.prototype.renderBody = function () {
 	this.$body.empty().append( mw.message(
 		'discussiontools-replywidget-signature-body',

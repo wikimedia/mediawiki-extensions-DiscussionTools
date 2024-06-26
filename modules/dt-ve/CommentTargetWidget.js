@@ -7,7 +7,7 @@ require( './CommentTarget.js' );
  * @extends ve.ui.MWTargetWidget
  *
  * @constructor
- * @param {mw.dt.ReplyWidgetVisual} replyWidget
+ * @param {ReplyWidgetVisual} replyWidget
  * @param {Object} [config] Configuration options
  */
 function CommentTargetWidget( replyWidget, config ) {

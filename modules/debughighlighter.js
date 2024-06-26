@@ -1,3 +1,7 @@
+/**
+ * @module debughighlighter
+ */
+
 'use strict';
 
 let initialOffset, indentWidth, firstMarker;
@@ -5,6 +9,13 @@ const updaters = [];
 // eslint-disable-next-line no-jquery/no-global-selector
 const isRtl = $( 'html' ).attr( 'dir' ) === 'rtl';
 
+/**
+ * Highlight a timestamp, and show its parsed value in a tooltip
+ *
+ * @param {Parser} parser
+ * @param {Text} node Text node containing the timestamp
+ * @param {Object} match Timestamp match, see Parser#findTimestamp
+ */
 function markTimestamp( parser, node, match ) {
 	const dfParsers = parser.getLocalTimestampParsers();
 
@@ -22,6 +33,11 @@ function markTimestamp( parser, node, match ) {
 	node.parentNode.insertBefore( wrapper, node.nextSibling );
 }
 
+/**
+ * Highlight a signature
+ *
+ * @param {Node[]} sigNodes Signature nodes
+ */
 function markSignature( sigNodes ) {
 	const
 		where = sigNodes[ 0 ],
@@ -131,6 +147,11 @@ function markComment( comment ) {
 	comment.replies.forEach( markComment );
 }
 
+/**
+ * Draw markers for all thread items, showing their extent and nesting
+ *
+ * @param {ThreadItem[]} threads Top-level thread items
+ */
 function markThreads( threads ) {
 	calculateSizes();
 	threads.forEach( markComment );

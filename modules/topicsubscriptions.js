@@ -1,3 +1,7 @@
+/**
+ * @module topicsubscriptions
+ */
+
 /* global moment */
 const
 	STATE_UNSUBSCRIBED = 0,
@@ -120,6 +124,12 @@ function changeSubscription( title, commentName, subscribe, isNewTopics ) {
 	return promise;
 }
 
+/**
+ * Get the subscription state stored on a subscribe button
+ *
+ * @param {HTMLElement} element
+ * @return {number|null} Subscription state, or null if unknown
+ */
 function getSubscribedStateFromElement( element ) {
 	return element.hasAttribute( 'data-mw-subscribed' ) ? Number( element.getAttribute( 'data-mw-subscribed' ) ) : null;
 }
@@ -279,6 +289,9 @@ function initNewTopicsSubscription() {
 	} );
 }
 
+/**
+ * Initialize the unsubscribe links on Special:TopicSubscriptions
+ */
 function initSpecialTopicSubscriptions() {
 	api = require( './controller.js' ).getApi();
 

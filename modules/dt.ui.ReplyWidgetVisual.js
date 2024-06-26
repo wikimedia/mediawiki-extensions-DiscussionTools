@@ -11,8 +11,8 @@ require( './dt-ve/dt.ce.PingNode.js' );
 /**
  * DiscussionTools ReplyWidgetVisual class
  *
- * @class mw.dt.ReplyWidgetVisual
- * @extends mw.dt.ReplyWidget
+ * @class ReplyWidgetVisual
+ * @extends ReplyWidget
  * @constructor
  * @param {CommentController} commentController
  * @param {CommentDetails} commentDetails

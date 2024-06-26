@@ -33,12 +33,18 @@ DmMWPingNode.static.matchTagNames = null;
 
 DmMWPingNode.static.matchRdfaTypes = [];
 
+/**
+ * @inheritdoc
+ */
 DmMWPingNode.static.matchFunction = function () {
 	return false;
 };
 
 DmMWPingNode.static.disallowedAnnotationTypes = [ 'link' ];
 
+/**
+ * @inheritdoc
+ */
 DmMWPingNode.static.toDomElements = function ( dataElement, doc, converter ) {
 	const prefix = mw.msg( 'discussiontools-replywidget-mention-prefix' ),
 		suffix = mw.msg( 'discussiontools-replywidget-mention-suffix' ),

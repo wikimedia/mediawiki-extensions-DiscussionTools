@@ -22,7 +22,7 @@
  */
 class MemoryStorage {
 	/**
-	 * @param {mw.SafeStorage} backend
+	 * @param {module:mediawiki.storage~SafeStorage} backend
 	 * @param {string} key Key name to store under
 	 * @param {number} [expiry] Number of seconds after which this item can be deleted
 	 */
@@ -34,6 +34,12 @@ class MemoryStorage {
 		this.data = this.backend.getObject( this.key ) || {};
 	}
 
+	/**
+	 * Get a value
+	 *
+	 * @param {string} key
+	 * @return {any} Stored value, or null if not set
+	 */
 	get( key ) {
 		if ( Object.prototype.hasOwnProperty.call( this.data, key ) ) {
 			return this.data[ key ];
@@ -41,12 +47,25 @@ class MemoryStorage {
 		return null;
 	}
 
+	/**
+	 * Set a value
+	 *
+	 * @param {string} key
+	 * @param {any} value JSON-serializable value
+	 * @return {boolean} Always true
+	 */
 	set( key, value ) {
 		this.data[ key ] = value;
 		this.backend.setObject( this.key, this.data, this.expiry );
 		return true;
 	}
 
+	/**
+	 * Remove a value
+	 *
+	 * @param {string} key
+	 * @return {boolean} Always true
+	 */
 	remove( key ) {
 		delete this.data[ key ];
 		if ( Object.keys( this.data ).length === 0 ) {
@@ -57,17 +76,31 @@ class MemoryStorage {
 		return true;
 	}
 
+	/**
+	 * Remove all values
+	 */
 	clear() {
 		this.data = {};
 		this.backend.remove( this.key );
 	}
 
-	// For compatibility with mw.SafeStorage API
+	/**
+	 * Alias of #get, for compatibility with the SafeStorage API
+	 *
+	 * @param {string} key
+	 * @return {any}
+	 */
 	getObject( key ) {
 		return this.get( key );
 	}
 
-	// For compatibility with mw.SafeStorage API
+	/**
+	 * Alias of #set, for compatibility with the SafeStorage API
+	 *
+	 * @param {string} key
+	 * @param {any} value
+	 * @return {boolean}
+	 */
 	setObject( key, value ) {
 		return this.set( key, value );
 	}

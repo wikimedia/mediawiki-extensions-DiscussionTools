@@ -1,3 +1,11 @@
+/**
+ * Dialog to confirm abandoning a new topic
+ *
+ * @class
+ * @extends mw.widgets.AbandonEditDialog
+ * @constructor
+ * @param {Object} [config] Configuration options
+ */
 function AbandonTopicDialog() {
 	// Parent constructor
 	AbandonTopicDialog.super.apply( this, arguments );

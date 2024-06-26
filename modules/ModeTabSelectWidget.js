@@ -1,3 +1,11 @@
+/**
+ * Tab select widget for the reply widget mode switcher
+ *
+ * @class
+ * @extends OO.ui.TabSelectWidget
+ * @constructor
+ * @param {Object} [config] Configuration options
+ */
 function ModeTabSelectWidget() {
 	// Parent constructor
 	ModeTabSelectWidget.super.apply( this, arguments );
@@ -5,6 +13,9 @@ function ModeTabSelectWidget() {
 
 OO.inheritClass( ModeTabSelectWidget, OO.ui.TabSelectWidget );
 
+/**
+ * @inheritdoc
+ */
 ModeTabSelectWidget.prototype.onDocumentKeyDown = function ( e ) {
 	// Handle Space like Enter
 	if ( e.keyCode === OO.ui.Keys.SPACE ) {

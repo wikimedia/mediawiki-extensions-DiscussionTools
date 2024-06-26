@@ -11,6 +11,9 @@ const
 /**
  * Handles setup, save and teardown of commenting widgets
  *
+ * @class
+ * @mixes OO.EventEmitter
+ * @constructor
  * @param {jQuery} $pageContainer Page container
  * @param {ThreadItem} threadItem Thread item to attach new comment to
  * @param {ThreadItemSet} threadItemSet
@@ -52,6 +55,8 @@ OO.mixinClass( CommentController, OO.EventEmitter );
  * variant-conversion or a redirect target if there's
  * a redirection.
  *
+ * @private
+ * @memberof CommentController
  * @param {string} pageName
  * @return {jQuery.Promise}
  */
@@ -80,6 +85,8 @@ function getLatestPageInfo( pageName ) {
  * As scroll-padding-top can change, we need to compute
  * this every time we scroll.
  *
+ * @private
+ * @memberof CommentController
  * @return {Object} Scroll padding
  */
 function getScrollPadding() {
@@ -144,8 +151,8 @@ CommentController.static.initType = 'page';
 /**
  * The current widget has been torn down
  *
- * @event teardown
- * @param string mode Teardown mode. See dt.ui.ReplyWidget#teardown.
+ * @event CommentController#teardown
+ * @param {string} mode Teardown mode. See ReplyWidget#teardown.
  */
 
 /* Methods */
@@ -355,6 +362,13 @@ CommentController.prototype.createReplyWidget = function ( commentDetails, confi
 		.then( ( ReplyWidget ) => new ReplyWidget( this, commentDetails, config ) );
 };
 
+/**
+ * Set up a reply widget and attach its event handlers
+ *
+ * @param {ReplyWidget} replyWidget
+ * @param {Object} [data] Initial data, see ReplyWidget#setup
+ * @param {boolean} [suppressNotifications] Don't notify the user if recovering auto-save
+ */
 CommentController.prototype.setupReplyWidget = function ( replyWidget, data, suppressNotifications ) {
 	replyWidget.connect( this, {
 		teardown: 'onReplyWidgetTeardown',
@@ -367,6 +381,9 @@ CommentController.prototype.setupReplyWidget = function ( replyWidget, data, sup
 	replyWidget.connect( this, { submit: [ 'onReplySubmit', replyWidget ] } );
 };
 
+/**
+ * Store the edit summary for auto-save
+ */
 CommentController.prototype.storeEditSummary = function () {
 	this.replyWidgetPromise.then( ( replyWidget ) => {
 		replyWidget.storage.set( 'summary', replyWidget.getEditSummary() );
@@ -406,7 +423,7 @@ CommentController.prototype.tryTeardown = function () {
 /**
  * Handle teardown events from the reply widget
  *
- * @param {string} mode Teardown mode. See dt.ui.ReplyWidget#teardown
+ * @param {string} mode Teardown mode. See ReplyWidget#teardown
  */
 CommentController.prototype.onReplyWidgetTeardown = function ( mode ) {
 	$( this.newListItem ).parents( '.collapsible-block' ).prev().removeClass( 'collapsible-heading-disabled' );
@@ -433,10 +450,10 @@ CommentController.prototype.onReplyWidgetTeardown = function ( mode ) {
  *
  * @param {ReplyWidget} replyWidget Reply widget
  * @param {string} pageName Title of the page to post on
- * @param {Object} checkboxes Value of the promise returned by controller#getCheckboxesPromise
+ * @param {Object} checkboxes Value of the promise returned by module:controller~getCheckboxesPromise
  * @param {Object} extraParams Extra params to pass to the API
  * @param {Object} [hookParams] Params added by handlers of discussionToolsExtendSave
- * @return {Promise<Object.<string,string>>} API query data
+ * @return {jQuery.Promise} Promise resolved with the API query data (`Object.<string,string>`)
  */
 CommentController.prototype.getApiQuery = function ( replyWidget, pageName, checkboxes, extraParams, hookParams ) {
 	const threadItem = this.getThreadItem();

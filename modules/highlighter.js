@@ -1,3 +1,7 @@
+/**
+ * @module highlighter
+ */
+
 const
 	featuresEnabled = mw.config.get( 'wgDiscussionToolsFeaturesEnabled' ) || {},
 	CommentItem = require( './commentparser/CommentItem.js' ),

@@ -6,6 +6,14 @@ const
 
 const featuresEnabled = mw.config.get( 'wgDiscussionToolsFeaturesEnabled' ) || {};
 
+/**
+ * Infuse an OOUI widget, if the element exists
+ *
+ * @private
+ * @memberof ReplyLinksController
+ * @param {jQuery} $element
+ * @return {OO.ui.Element|null} Infused widget, or null if it can't be infused
+ */
 function tryInfuse( $element ) {
 	if ( $element.length ) {
 		let element = null;
@@ -20,6 +28,14 @@ function tryInfuse( $element ) {
 	return null;
 }
 
+/**
+ * Handles clicks on reply links, new topic links and other links which open a comment widget
+ *
+ * @class
+ * @mixes OO.EventEmitter
+ * @constructor
+ * @param {jQuery} $pageContainer Page container
+ */
 function ReplyLinksController( $pageContainer ) {
 	// Mixin constructors
 	OO.EventEmitter.call( this );
@@ -75,15 +91,28 @@ OO.initClass( ReplyLinksController );
 OO.mixinClass( ReplyLinksController, OO.EventEmitter );
 
 /**
- * @event link-click
- * @param {string} id
- * @param {jQuery} $linkSet
- * @param {jQuery} $link
- * @param {Object} [data]
+ * A reply link or new topic link was clicked
+ *
+ * @event ReplyLinksController#link-click
+ * @param {string} id Thread item ID
+ * @param {jQuery} $linkSet Clicked link, or its container
+ * @param {Object} [data] Extra data, e.g. query parameters of a new topic link
+ */
+
+/**
+ * A reply link was hovered or focused
+ *
+ * @event ReplyLinksController#link-interact
  */
 
 /* Methods */
 
+/**
+ * Handle click and keypress events on reply links
+ *
+ * @param {jQuery.Event} e
+ * @fires ReplyLinksController#link-click
+ */
 ReplyLinksController.prototype.onReplyLinkClick = function ( e ) {
 	if ( !this.isActivationEvent( e ) ) {
 		return;
@@ -99,6 +128,12 @@ ReplyLinksController.prototype.onReplyLinkClick = function ( e ) {
 	this.emit( 'link-click', $linkSet.data( 'mw-thread-id' ), $linkSet );
 };
 
+/**
+ * Handle click and keypress events on reply buttons
+ *
+ * @param {jQuery.Event} e
+ * @fires ReplyLinksController#link-click
+ */
 ReplyLinksController.prototype.onReplyButtonClick = function ( e ) {
 	if ( !this.isActivationEvent( e ) ) {
 		return;
@@ -112,10 +147,20 @@ ReplyLinksController.prototype.onReplyButtonClick = function ( e ) {
 	this.emit( 'link-click', $linkSet.data( 'mw-thread-id' ), $linkSet );
 };
 
+/**
+ * Handle hover and focus events on reply links
+ *
+ * @fires ReplyLinksController#link-interact
+ */
 ReplyLinksController.prototype.onReplyLinkInteract = function () {
 	this.emit( 'link-interact' );
 };
 
+/**
+ * Handle mousedown and keydown events on the 'Add topic' link
+ *
+ * @param {jQuery.Event} e
+ */
 ReplyLinksController.prototype.onAddSectionLinkMouseDown = function ( e ) {
 	if ( !this.isActivationEvent( e ) ) {
 		return;
@@ -129,6 +174,12 @@ ReplyLinksController.prototype.onAddSectionLinkMouseDown = function ( e ) {
 	// doing it twice.
 };
 
+/**
+ * Handle click and keypress events on any link, to open the new topic tool from new topic links
+ *
+ * @param {jQuery.Event} e
+ * @fires ReplyLinksController#link-click
+ */
 ReplyLinksController.prototype.onAnyLinkClick = function ( e ) {
 	if ( $( e.currentTarget ).closest( '[data-mw-thread-id]' ).length ) {
 		// Handled elsewhere
@@ -222,6 +273,14 @@ ReplyLinksController.prototype.parseNewTopicLink = function ( href ) {
 	return data;
 };
 
+/**
+ * Check if an event should open a comment widget
+ *
+ * Only unmodified left clicks, and Enter or Space keypresses, on a page view qualify.
+ *
+ * @param {jQuery.Event} e
+ * @return {boolean}
+ */
 ReplyLinksController.prototype.isActivationEvent = function ( e ) {
 	if ( mw.config.get( 'wgAction' ) !== 'view' ) {
 		// Don't do anything when we're editing/previewing
@@ -238,6 +297,11 @@ ReplyLinksController.prototype.isActivationEvent = function ( e ) {
 	return true;
 };
 
+/**
+ * Focus a reply link or button
+ *
+ * @param {jQuery} $linkSet Reply link container
+ */
 ReplyLinksController.prototype.focusLink = function ( $linkSet ) {
 	if ( $linkSet.is( this.$replyLinkSets ) ) {
 		const button = tryInfuse( $linkSet.find( '.ext-discussiontools-init-replybutton' ) );
@@ -249,6 +313,13 @@ ReplyLinksController.prototype.focusLink = function ( $linkSet ) {
 	}
 };
 
+/**
+ * Mark a link as active while its comment widget is open
+ *
+ * Disables the other reply buttons and changes the document title.
+ *
+ * @param {jQuery} $linkSet Reply link container, or the 'Add topic' link
+ */
 ReplyLinksController.prototype.setActiveLink = function ( $linkSet ) {
 	this.$activeLink = $linkSet;
 
@@ -307,6 +378,9 @@ ReplyLinksController.prototype.setActiveLink = function ( $linkSet ) {
 	$( '#ca-edit, #ca-ve-edit, .mw-editsection a, #ca-addsection' ).off( '.ve-target' );
 };
 
+/**
+ * Undo the changes made by #setActiveLink
+ */
 ReplyLinksController.prototype.clearActiveLink = function () {
 	let activeButton;
 	if ( this.$activeLink.is( this.$replyLinkSets ) ) {
@@ -349,6 +423,9 @@ ReplyLinksController.prototype.clearActiveLink = function () {
 	this.$activeLink = null;
 };
 
+/**
+ * Remove all event handlers
+ */
 ReplyLinksController.prototype.teardown = function () {
 	if ( this.$activeLink ) {
 		this.clearActiveLink();
@@ -364,10 +441,20 @@ ReplyLinksController.prototype.teardown = function () {
 	}
 };
 
+/**
+ * Check if the page has any reply links
+ *
+ * @return {boolean}
+ */
 ReplyLinksController.prototype.pageHasReplyLinks = function () {
 	return this.$replyLinkSets.length > 0;
 };
 
+/**
+ * Check if the page has an 'Add topic' link
+ *
+ * @return {boolean}
+ */
 ReplyLinksController.prototype.pageHasNewTopicLink = function () {
 	// Note: this will miss if there are random on-page links that would
 	// trigger the new topic tool via onAnyLinkClick

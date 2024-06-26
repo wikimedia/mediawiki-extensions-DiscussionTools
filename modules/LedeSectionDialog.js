@@ -1,3 +1,11 @@
+/**
+ * Dialog to show the lede section of a talk page on mobile
+ *
+ * @class
+ * @extends OO.ui.ProcessDialog
+ * @constructor
+ * @param {Object} [config] Configuration options
+ */
 function LedeSectionDialog() {
 	// Parent constructor
 	LedeSectionDialog.super.apply( this, arguments );
@@ -19,6 +27,9 @@ LedeSectionDialog.static.actions = [
 	}
 ];
 
+/**
+ * @inheritdoc
+ */
 LedeSectionDialog.prototype.initialize = function () {
 	// Parent method
 	LedeSectionDialog.super.prototype.initialize.call( this );
@@ -32,6 +43,9 @@ LedeSectionDialog.prototype.initialize = function () {
 	this.$body.append( this.contentLayout.$element );
 };
 
+/**
+ * @inheritdoc
+ */
 LedeSectionDialog.prototype.getSetupProcess = function ( data ) {
 	return LedeSectionDialog.super.prototype.getSetupProcess.call( this, data )
 		.next( () => {

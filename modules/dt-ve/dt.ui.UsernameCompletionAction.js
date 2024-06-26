@@ -1,10 +1,28 @@
 const controller = require( 'ext.discussionTools.init' ).controller;
 let sequence = null;
 
+/**
+ * Compare two authors by username, for sorting
+ *
+ * @private
+ * @memberof MWUsernameCompletionAction
+ * @param {Object} a
+ * @param {Object} b
+ * @return {number}
+ */
 function sortAuthors( a, b ) {
 	return a.username < b.username ? -1 : ( a.username === b.username ? 0 : 1 );
 }
 
+/**
+ * Check if a list of authors contains a username
+ *
+ * @private
+ * @memberof MWUsernameCompletionAction
+ * @param {Object[]} authors
+ * @param {string} username
+ * @return {boolean}
+ */
 function hasUser( authors, username ) {
 	return authors.some( ( author ) => author.username === username );
 }
@@ -66,6 +84,11 @@ MWUsernameCompletionAction.static.methods.push( 'insertAndOpen' );
 
 /* Methods */
 
+/**
+ * Insert the '@' sequence, unless it is already there, and open the completion menu
+ *
+ * @return {boolean} Action was executed
+ */
 MWUsernameCompletionAction.prototype.insertAndOpen = function () {
 	let inserted = false;
 	const surfaceModel = this.surface.getModel(),
@@ -97,6 +120,9 @@ MWUsernameCompletionAction.prototype.insertAndOpen = function () {
 	return this.open();
 };
 
+/**
+ * @inheritdoc
+ */
 MWUsernameCompletionAction.prototype.getSequenceLength = function () {
 	if ( this.sequenceAdded ) {
 		return this.constructor.static.sequenceLength;
@@ -105,6 +131,9 @@ MWUsernameCompletionAction.prototype.getSequenceLength = function () {
 	return MWUsernameCompletionAction.super.prototype.getSequenceLength.apply( this, arguments );
 };
 
+/**
+ * @inheritdoc
+ */
 MWUsernameCompletionAction.prototype.getSuggestions = function ( input ) {
 	const title = mw.Title.makeTitle( mw.config.get( 'wgNamespaceIds' ).user, input ),
 		validatedInput = title ? input : '';
@@ -190,10 +219,16 @@ MWUsernameCompletionAction.prototype.createSuggestion = function ( input ) {
 	};
 };
 
+/**
+ * @inheritdoc
+ */
 MWUsernameCompletionAction.prototype.getMenuItemForSuggestion = function ( suggestion ) {
 	return new OO.ui.MenuOptionWidget( { data: suggestion.username, label: suggestion.username } );
 };
 
+/**
+ * @inheritdoc
+ */
 MWUsernameCompletionAction.prototype.getHeaderLabel = function ( input, suggestions ) {
 	if ( suggestions === undefined ) {
 		const $query = $( '<span>' ).text( input );
@@ -201,6 +236,9 @@ MWUsernameCompletionAction.prototype.getHeaderLabel = function ( input, suggesti
 	}
 };
 
+/**
+ * @inheritdoc
+ */
 MWUsernameCompletionAction.prototype.insertCompletion = function ( word, range ) {
 	const prefix = mw.msg( 'discussiontools-replywidget-mention-prefix' ),
 		suffix = mw.msg( 'discussiontools-replywidget-mention-suffix' ),
@@ -223,6 +261,9 @@ MWUsernameCompletionAction.prototype.insertCompletion = function ( word, range )
 	return fragment;
 };
 
+/**
+ * @inheritdoc
+ */
 MWUsernameCompletionAction.prototype.shouldAbandon = function ( input ) {
 	// TODO: need to consider whether pending loads from server are happening here
 	return MWUsernameCompletionAction.super.prototype.shouldAbandon.apply( this, arguments ) && (

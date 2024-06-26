@@ -1,3 +1,7 @@
+/**
+ * @module controller
+ */
+
 'use strict';
 
 const featuresEnabled = mw.config.get( 'wgDiscussionToolsFeaturesEnabled' ) || {},
@@ -224,7 +228,7 @@ function checkThreadItemOnPage( pageName, oldId, threadItem ) {
  *
  * @param {string} pageName Page title
  * @param {number} oldId Revision ID
- * @return {jQuery.Promise} See ve.init.mw.ArticleTargetLoader#createCheckboxFields
+ * @return {jQuery.Promise} See {@link mw.libs.ve.targetLoader.createCheckboxFields}
  */
 function getCheckboxesPromise( pageName, oldId ) {
 	return getPageData(
@@ -821,7 +825,7 @@ function refreshPageContents( oldId ) {
  * @param {Object} data Edit API response data
  * @param {ThreadItem} threadItem Parent thread item
  * @param {string} pageName Page title
- * @param {mw.dt.ReplyWidget} replyWidget ReplyWidget
+ * @param {ReplyWidget} replyWidget ReplyWidget
  */
 function update( data, threadItem, pageName, replyWidget ) {
 	function logSaveSuccess() {

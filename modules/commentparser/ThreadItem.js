@@ -20,21 +20,29 @@ function ThreadItem( type, level, range ) {
 	this.range = range;
 
 	/**
-	 * @member {string} Name for this comment, intended to be used to
-	 *  find this comment in other revisions of the same page
+	 * Name for this comment, intended to be used to find this comment
+	 * in other revisions of the same page
+	 *
+	 * @property {string} name
 	 */
 	this.name = null;
 	/**
-	 * @member {string} Unique ID (within the page) for this comment
+	 * Unique ID (within the page) for this comment
+	 *
+	 * @property {string} id
 	 */
 	this.id = null;
 	/**
-	 * @member {ThreadItem[]} Replies to this thread item
+	 * Replies to this thread item
+	 *
+	 * @property {ThreadItem[]} replies
 	 */
 	this.replies = [];
 
 	/**
-	 * @member {string[]} Warnings
+	 * Warnings
+	 *
+	 * @property {string[]} warnings
 	 */
 	this.warnings = [];
 
@@ -55,6 +63,9 @@ OO.initClass( ThreadItem );
  *
  * Caching avoids issuing O(DOM-size) attribute-selector querySelector calls
  * per ThreadItem when parsing a page with many comments.
+ *
+ * @private
+ * @memberof ThreadItem
  */
 let markerCache = null;
 

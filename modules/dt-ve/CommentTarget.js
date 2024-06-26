@@ -6,7 +6,7 @@ const registries = require( './dt.ui.registries.js' );
  * @class
  * @extends ve.init.mw.Target
  *
- * @param {mw.dt.ReplyWidgetVisual} replyWidget
+ * @param {ReplyWidgetVisual} replyWidget
  * @param {Object} config Configuration options
  */
 function CommentTarget( replyWidget, config ) {
@@ -125,6 +125,9 @@ CommentTarget.static.importRulesForReplyTool.external.blacklist = ve.extendObjec
 	}
 );
 
+/**
+ * @inheritdoc
+ */
 CommentTarget.prototype.attachToolbar = function () {
 	this.replyWidget.$headerWrapper.append(
 		this.getToolbar().$element.append( this.replyWidget.modeTabSelect ? this.replyWidget.modeTabSelect.$element : null )
@@ -132,6 +135,9 @@ CommentTarget.prototype.attachToolbar = function () {
 	this.getToolbar().$element.prepend( this.getSurface().getToolbarDialogs( 'above' ).$element );
 };
 
+/**
+ * @inheritdoc
+ */
 CommentTarget.prototype.getSurfaceConfig = function ( config ) {
 	config = ve.extendObject( { mode: this.defaultMode }, config );
 	return CommentTarget.super.prototype.getSurfaceConfig.call( this, ve.extendObject( {
@@ -145,16 +151,24 @@ CommentTarget.prototype.getSurfaceConfig = function ( config ) {
 	}, config ) );
 };
 
+/**
+ * @inheritdoc
+ */
 CommentTarget.prototype.switchToWikitextEditor = function () {
 	this.replyWidget.switch( 'source' );
 };
 
-// Deprecated alias
+/**
+ * @deprecated Use #switchToWikitextEditor
+ */
 CommentTarget.prototype.editSource = function () {
 	OO.ui.warnDeprecation( 'CommentTarget#editSource: Use #switchToWikitextEditor instead.' );
 	this.switchToWikitextEditor( ...arguments );
 };
 
+/**
+ * @inheritdoc
+ */
 CommentTarget.prototype.switchToVisualEditor = function () {
 	this.replyWidget.switch( 'visual' );
 };

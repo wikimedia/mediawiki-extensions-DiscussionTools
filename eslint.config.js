@@ -24,7 +24,9 @@ const sharedConfig = {
 				HeadingItem: 'HeadingItem',
 				MemoryStorage: 'MemoryStorage',
 				moment: 'moment',
+				Parser: 'Parser',
 				ReplyWidget: 'ReplyWidget',
+				ReplyWidgetVisual: 'ReplyWidgetVisual',
 				ThreadItemSet: 'ThreadItemSet',
 				ThreadItem: 'ThreadItem'
 			}

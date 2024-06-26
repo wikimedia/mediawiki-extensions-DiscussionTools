@@ -5,7 +5,7 @@ const PLACEHOLDER_HEADING_LEVEL = 99;
 /**
  * A heading item
  *
- * @class HeadingItem
+ * @class
  * @extends ThreadItem
  * @constructor
  * @param {Object} range
@@ -21,6 +21,11 @@ function HeadingItem( range, headingLevel ) {
 
 OO.inheritClass( HeadingItem, ThreadItem );
 
+/**
+ * Get the heading title, as used in links to the section
+ *
+ * @return {string} Title, or an empty string for a placeholder heading
+ */
 HeadingItem.prototype.getLinkableTitle = function () {
 	let title = '';
 	// If this comment is in 0th section, there's no section title for the edit summary

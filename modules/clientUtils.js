@@ -1,4 +1,8 @@
 /**
+ * @module clientUtils
+ */
+
+/**
  * Check whether a jQuery event represents a plain left click, without any modifiers
  *
  * @param {jQuery.Event} e

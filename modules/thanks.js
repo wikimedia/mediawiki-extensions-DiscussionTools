@@ -1,3 +1,7 @@
+/**
+ * @module thanks
+ */
+
 const cacheKey = 'dt-thanks';
 
 /**
@@ -45,11 +49,22 @@ function thankComment( commentItem ) {
 	} );
 }
 
+/**
+ * Check if the user has thanked for a comment
+ *
+ * @param {ThreadItem} threadItem
+ * @return {boolean}
+ */
 function isThanked( threadItem ) {
 	const cache = mw.storage.getObject( cacheKey ) || {};
 	return cache[ threadItem.id ];
 }
 
+/**
+ * Remember that the user has thanked for a comment
+ *
+ * @param {ThreadItem} threadItem
+ */
 function cacheThanked( threadItem ) {
 	const cache = mw.storage.getObject( cacheKey ) || {};
 	cache[ threadItem.id ] = true;

@@ -1,3 +1,11 @@
+/**
+ * Dialog to confirm abandoning a reply
+ *
+ * @class
+ * @extends mw.widgets.AbandonEditDialog
+ * @constructor
+ * @param {Object} [config] Configuration options
+ */
 function AbandonCommentDialog() {
 	// Parent constructor
 	AbandonCommentDialog.super.apply( this, arguments );

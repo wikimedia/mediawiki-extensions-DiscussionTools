@@ -3,8 +3,7 @@ const controller = require( './controller.js' ),
 	featuresEnabled = mw.config.get( 'wgDiscussionToolsFeaturesEnabled' ) || {};
 
 /**
- * @class mw.dt
- * @singleton
+ * @namespace
  */
 mw.dt = {};
 
