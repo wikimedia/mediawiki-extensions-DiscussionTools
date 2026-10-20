@@ -20,6 +20,7 @@ use MediaWiki\MediaWikiServices;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Page\ParserOutputAccess;
 use MediaWiki\Parser\ParserOptions;
+use MediaWiki\Parser\ParserOutput;
 use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\Status\Status;
@@ -93,9 +94,16 @@ class HookUtils {
 	 *
 	 * @param Title $title Title
 	 * @param string $prop Page property
+	 * @param ParserOutput|null $pout
 	 * @return bool Title has page property
 	 */
-	private static function hasPageProp( Title $title, string $prop ): bool {
+	private static function hasPageProp( Title $title, string $prop, ?ParserOutput $pout = null ): bool {
+		if ( $pout ) {
+			// Optimization: Avoid adding database queries to pageviews (T439585)
+			// We already have all page props from ParserCache via OutputPage::getMetadata
+			return $pout->getPageProperty( $prop ) !== null;
+		}
+
 		Assert::parameter(
 			in_array( $prop, self::CACHED_PAGE_PROPS, true ),
 			'$prop',
@@ -291,11 +299,19 @@ class HookUtils {
 	 *
 	 * Keep in sync with SQL conditions in persistRevisionThreadItems.php.
 	 *
+	 * Optimization: Avoid PageProps database queries when checking the "current" page,
+	 * by passing OutputPage::getMetadata or another ParserOutput object (T439585).
+	 *
 	 * @param Title $title
 	 * @param string|null $feature Feature to check for (one of static::FEATURES)
 	 *  Null will check for any DT feature.
+	 * @param ParserOutput|null $pout
 	 */
-	public static function isAvailableForTitle( Title $title, ?string $feature = null ): bool {
+	public static function isAvailableForTitle(
+		Title $title,
+		?string $feature = null,
+		?ParserOutput $pout = null
+	): bool {
 		// Only wikitext pages (e.g. not Flow boards, special pages)
 		if ( $title->getContentModel() !== CONTENT_MODEL_WIKITEXT ) {
 			return false;
@@ -309,9 +325,9 @@ class HookUtils {
 			return false;
 		}
 
-		$noTalk = static::hasPageProp( $title, 'notalk' );
-		$archivedTalk = static::hasPageProp( $title, 'archivedtalk' );
-		$newSectionLink = static::hasPageProp( $title, 'newsectionlink' );
+		$noTalk = static::hasPageProp( $title, 'notalk', $pout );
+		$archivedTalk = static::hasPageProp( $title, 'archivedtalk', $pout );
+		$newSectionLink = static::hasPageProp( $title, 'newsectionlink', $pout );
 		// Talk namespaces, and other namespaces where the signature button is shown in wikitext
 		// editor using $wgExtraSignatureNamespaces (T249036)
 		$wantSignatures = MediaWikiServices::getInstance()->getNamespaceInfo()
@@ -338,7 +354,35 @@ class HookUtils {
 	}
 
 	/**
-	 * Check if the tool is available on a given page
+	 * Shortcut to HookUtils::isAvailableForTitle for the current page.
+	 *
+	 * Just like isAvailableForTitle, this only evaluates whether DT is available for the page.
+	 * To determine if it is enabled on this request, call HookUtils::isFeatureEnabledForOutput().
+	 *
+	 * @param OutputPage $output
+	 * @param string|null $feature Feature to check for (one of static::FEATURES) or null for any DT feature
+	 */
+	public static function isAvailableForOutputPage( OutputPage $output, ?string $feature = null ): bool {
+		return self::isAvailableForTitle( $output->getTitle(), $feature, self::getOutputPageProps( $output ) );
+	}
+
+	/**
+	 * Get the ParserOutput that has the page props of the current page, if there is one.
+	 *
+	 * OutputPage::getMetadata is never null, but it has the page props only when the page
+	 * content was added to it (not on e.g. action=edit).
+	 *
+	 * NOTE: This relies on core behavior: core sets the article flag only when it adds the
+	 * page content. If core changes this, update this check. Nothing will detect the change.
+	 *
+	 * @return ParserOutput|null Null to use PageProps instead
+	 */
+	private static function getOutputPageProps( OutputPage $output ): ?ParserOutput {
+		return $output->isArticle() ? $output->getMetadata() : null;
+	}
+
+	/**
+	 * Check if the tool is available on this request
 	 *
 	 * @param OutputPage $output
 	 * @param string|null $feature Feature to check for (one of static::FEATURES)
@@ -391,7 +435,7 @@ class HookUtils {
 			return false;
 		}
 
-		if ( !static::isAvailableForTitle( $title, $feature ) ) {
+		if ( !static::isAvailableForOutputPage( $output, $feature ) ) {
 			return false;
 		}
 
@@ -426,6 +470,7 @@ class HookUtils {
 	public static function shouldShowNewSectionTab( IContextSource $context ): bool {
 		$title = $context->getTitle();
 		$output = $context->getOutput();
+		$pout = static::getOutputPageProps( $output );
 
 		// Match the logic in MediaWiki core (as defined in SkinTemplate::buildContentNavigationUrlsInternal):
 		// https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/add6d0a0e38167a710fb47fac97ff3004451494c/includes/skins/SkinTemplate.php#1317
@@ -433,9 +478,9 @@ class HookUtils {
 		//   - This is the current revision of a non-redirect in a talk namespace or...
 		//   - __NEWSECTIONLINK__ is present (OutputPage::showNewSectionLink)
 		return (
-			!static::hasPageProp( $title, 'nonewsectionlink' ) &&
+			!static::hasPageProp( $title, 'nonewsectionlink', $pout ) &&
 			( ( $title->isTalkPage() && !$title->isRedirect() && $output->isRevisionCurrent() ) ||
-				static::hasPageProp( $title, 'newsectionlink' ) )
+				static::hasPageProp( $title, 'newsectionlink', $pout ) )
 		);
 	}
 

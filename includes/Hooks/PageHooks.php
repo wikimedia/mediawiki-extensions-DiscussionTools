@@ -110,7 +110,7 @@ class PageHooks implements
 
 		// Load style modules if the tools can be available for the title
 		// to selectively hide DT features, depending on the body classes added above.
-		if ( HookUtils::isAvailableForTitle( $title ) ) {
+		if ( HookUtils::isAvailableForOutputPage( $output ) ) {
 			$output->addModuleStyles( 'ext.discussionTools.init.styles' );
 		}
 
@@ -249,7 +249,7 @@ class PageHooks implements
 		$batchModifyElements = new BatchModifyElements();
 
 		// Match the check in ParserHooks::transformHtml which adds the timestamp link placeholders
-		if ( HookUtils::isAvailableForTitle( $output->getTitle() ) ) {
+		if ( HookUtils::isAvailableForOutputPage( $output ) ) {
 			CommentFormatter::postprocessTimestampLinks( $text, $batchModifyElements, $output );
 		}
 

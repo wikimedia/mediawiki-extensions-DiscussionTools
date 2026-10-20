@@ -62,7 +62,7 @@ class ParserHooks implements
 		// notifications (T253082, T281590), and to reduce parser cache fragmentation (T279864).
 		// The extra buttons are hidden in CSS (ext.discussionTools.init.styles module) when
 		// the user doesn't have DiscussionTools features enabled.
-		if ( HookUtils::isAvailableForTitle( $title ) ) {
+		if ( HookUtils::isAvailableForTitle( $title, null, $pout ) ) {
 			// This modifies $html
 			CommentFormatter::addDiscussionTools( $html, $pout, $title );
 
