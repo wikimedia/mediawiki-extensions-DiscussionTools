@@ -441,15 +441,6 @@ class PageHooks implements
 		$output = $context->getOutput();
 		$output->enableOOUI();
 
-		$title = $context->getTitle();
-		if (
-			$title->inNamespace( NS_USER_TALK ) &&
-			!$title->isSubpage() &&
-			$this->userNameUtils->isIP( $title->getText() )
-		) {
-			$output->disableClientCache();
-		}
-
 		$html = $this->getEmptyStateHtml( $context );
 
 		$output->addHTML(
@@ -471,11 +462,13 @@ class PageHooks implements
 		$descParams = [];
 		$buttonMsg = 'discussiontools-emptystate-button';
 		$title = $context->getTitle();
+		$user = $context->getUser();
+		$hasUserSession = $user->isRegistered() || $context->getRequest()->getSession()->isPersistent();
 		if ( $title->inNamespace( NS_USER_TALK ) && !$title->isSubpage() ) {
 			// This is a user talk page
 			$isIP = $this->userNameUtils->isIP( $title->getText() );
 			$isTemp = $this->userNameUtils->isTemp( $title->getText() );
-			if ( $title->equals( $context->getUser()->getTalkPage() ) ) {
+			if ( $hasUserSession && $title->equals( $user->getTalkPage() ) ) {
 				// This is your own user talk page
 				if ( $isIP || $isTemp ) {
 					if ( $isIP ) {
