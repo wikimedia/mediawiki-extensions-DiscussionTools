@@ -3,6 +3,7 @@
 		"authors": [
 			"Anzx",
 			"ChiK",
+			"Srf123",
 			"Srt123",
 			"~aanzx",
 			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
@@ -22,6 +23,7 @@
 	"discussiontools-replywidget-preview": "ಮುನ್ನೋಟ",
 	"discussiontools-replywidget-reply": "{{GENDER:|ಪ್ರತ್ಯುತ್ತರ}}",
 	"discussiontools-replywidget-summary": "ಸಾರಾಂಶ",
+	"discussiontools-topicheader-commentcount": "$1 {{PLURAL:$1|ಟಿಪ್ಪಣಿ|ಟಿಪ್ಪಣಿಗಳು}}",
 	"discussiontools-topicsubscription-pager-actions": "ಕ್ರಿಯೆಗಳು",
 	"discussiontools-topicsubscription-pager-page": "ಪುಟ",
 	"discussiontools-topicsubscription-pager-topic": "ವಿಷಯ"
