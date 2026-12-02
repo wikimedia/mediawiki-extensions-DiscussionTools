@@ -3,6 +3,14 @@ To update the expected outputs, run the PHP tests with the environment variable
 
      DISCUSSIONTOOLS_OVERWRITE_TESTS=1 composer phpunit:entrypoint -- extensions/DiscussionTools/tests/phpunit/
 
+To fetch the Parsoid HTML of the test cases again from production, run:
+
+     php maintenance/run.php extensions/DiscussionTools/maintenance/refetchParsoidTestCases.php
+
+This only changes test cases from a production wiki revision. Use --dry-run to list them,
+or give the paths of test case files (e.g. cases/en-big-parsoid/en-big-parsoid.html) to fetch
+only these. Then update the expected outputs as above.
+
 
 The input HTML files were saved from:
 
