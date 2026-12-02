@@ -18,7 +18,7 @@
 				"author": "Johan (WMF)",
 				"displayName": "Johan",
 				"range": [
-					"0/0/1/0/0/0",
+					"0/0",
 					"0/17/13/2"
 				],
 				"signatureRanges": [
@@ -36,9 +36,7 @@
 				"level": 1,
 				"name": "c-Johan_(WMF)-2020-04-21T22:51:00.000Z",
 				"id": "c-Johan_(WMF)-2020-04-21T22:51:00.000Z",
-				"warnings": [
-					"Comment starts and ends with different indentation"
-				],
+				"warnings": [],
 				"replies": []
 			},
 			{
@@ -184,7 +182,7 @@
 						"type": "comment",
 						"timestamp": "2020-04-29T22:55:00.000Z",
 						"author": "Nehaoua",
-						"displayName": "–عادل",
+						"displayName": "عادل",
 						"range": [
 							"1/6/2/0",
 							"1/6/2/14/2"
@@ -853,7 +851,7 @@
 				"type": "comment",
 				"timestamp": "2020-04-29T22:55:00.000Z",
 				"author": "Nehaoua",
-				"displayName": "–عادل",
+				"displayName": "عادل",
 				"range": [
 					"1/6/2/0",
 					"1/6/2/14/2"
