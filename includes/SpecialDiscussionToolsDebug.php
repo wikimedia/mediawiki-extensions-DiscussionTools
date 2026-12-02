@@ -47,6 +47,17 @@ class SpecialDiscussionToolsDebug extends FormSpecialPage {
 				'required' => true,
 				'exists' => true,
 			],
+			'parser' => [
+				'label-message' => 'discussiontoolsdebug-parser',
+				'name' => 'parser',
+				'type' => 'radio',
+				'options-messages' => [
+					'discussiontoolsdebug-parser-parsoid' => 'parsoid',
+					'discussiontoolsdebug-parser-legacy' => 'legacy',
+				],
+				'default' => 'parsoid',
+				'flatlist' => true,
+			],
 		];
 	}
 
@@ -77,7 +88,11 @@ class SpecialDiscussionToolsDebug extends FormSpecialPage {
 	public function onSubmit( array $data ) {
 		$title = Title::newFromText( $data['pagetitle'] );
 
+		$useParsoid = $data['parser'] === 'parsoid';
 		$parserOptions = ParserOptions::newFromAnon();
+		if ( $useParsoid ) {
+			$parserOptions->setUseParsoid();
+		}
 		$status = $this->parserOutputAccess->getParserOutput(
 			$title->toPageRecord(),
 			$parserOptions
@@ -87,12 +102,20 @@ class SpecialDiscussionToolsDebug extends FormSpecialPage {
 		}
 
 		$parserOutput = $status->getValue();
-		$html = $parserOutput->runOutputPipeline( $parserOptions, [
-			'enableSectionEditLinks' => false,
-		] )->getContentHolderText();
+		if ( $useParsoid ) {
+			// Use the same HTML as HookUtils::parseRevisionParsoidHtml(), which gives the stored thread items
+			$html = $parserOutput->getContentHolderText();
+		} else {
+			$html = $parserOutput->runOutputPipeline( $parserOptions, [
+				'enableSectionEditLinks' => false,
+			] )->getContentHolderText();
+		}
 
 		$doc = DOMUtils::parseHTML( $html );
 		$container = DOMCompat::getBody( $doc );
+		if ( $useParsoid ) {
+			CommentUtils::unwrapParsoidSections( $container );
+		}
 		$threadItemSet = $this->commentParser->parse( $container, $title->getTitleValue() );
 
 		$out = $this->getOutput();
