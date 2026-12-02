@@ -371,7 +371,7 @@ NewTopicController.prototype.onBodyFocus = function () {
  * @private
  */
 NewTopicController.prototype.checkSectionTitleValidity = function () {
-	if ( !this.sectionTitle.getValue() ) {
+	if ( !this.sectionTitle.getValue() && !this.previewHasSectionTitle ) {
 		// Show warning about missing title
 		this.sectionTitleField.setWarnings( [
 			mw.msg( 'discussiontools-newtopic-missing-title' )

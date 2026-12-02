@@ -83,7 +83,15 @@ class ApiDiscussionToolsPreview extends ApiBase {
 			);
 		}
 
-		$this->getResult()->addValue( null, $this->getModuleName(), $result->serializeForApiResult() );
+		$resultValue = $result->serializeForApiResult();
+
+		if ( $params['type'] === 'topic' ) {
+			$previewHeadings = $threadItemSet->getThreads();
+			$resultValue['previewHasSectionTitle'] =
+				count( $previewHeadings ) > 0 && !$previewHeadings[ 0 ]->isPlaceholderHeading();
+		}
+
+		$this->getResult()->addValue( null, $this->getModuleName(), $resultValue );
 	}
 
 	/**
