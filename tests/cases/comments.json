@@ -224,6 +224,14 @@
 		"data": "../data/commonswiki-data.json"
 	},
 	{
+		"name": "tracked template with TemplateStyles in a wrapper span (T446807)",
+		"title": "Talk:Main Page",
+		"dom": "cases/tracked-template-parsoid/tracked-template-parsoid.html",
+		"expected": "../cases/tracked-template-parsoid/tracked-template-parsoid.json",
+		"config": "../data/enwiki-config.json",
+		"data": "../data/enwiki-data.json"
+	},
+	{
 		"name": "Signatures in funny places",
 		"title": "Talk:Signatures funny",
 		"dom": "cases/signatures-funny/signatures-funny.html",

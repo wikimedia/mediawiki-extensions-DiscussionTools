@@ -108,6 +108,29 @@ function cantHaveElementChildren( node ) {
 }
 
 /**
+ * Check whether the element contains at least one TemplateStyles node, and nothing else
+ * except whitespace.
+ *
+ * @param {Element} node
+ * @return {boolean}
+ */
+function containsOnlyTemplateStyles( node ) {
+	let found = false;
+	for ( const child of node.childNodes ) {
+		if ( child.nodeType === Node.ELEMENT_NODE ) {
+			const childTagName = child.tagName.toLowerCase();
+			if ( childTagName !== 'link' && childTagName !== 'style' ) {
+				return false;
+			}
+			found = true;
+		} else if ( child.nodeType !== Node.TEXT_NODE || htmlTrim( child.nodeValue ) !== '' ) {
+			return false;
+		}
+	}
+	return found;
+}
+
+/**
  * Check whether the node is a comment separator (instead of a part of the comment).
  *
  * @param {Node} node
@@ -126,6 +149,15 @@ function isCommentSeparator( node ) {
 	// TemplateStyles followed by any of the others
 	if ( node.nextSibling &&
 		( tagName === 'link' || tagName === 'style' ) &&
+		isCommentSeparator( node.nextSibling )
+	) {
+		return true;
+	}
+
+	// TemplateStyles in a Parsoid wrapper span, followed by any of the others (T446807)
+	if ( node.nextSibling &&
+		tagName === 'span' &&
+		containsOnlyTemplateStyles( node ) &&
 		isCommentSeparator( node.nextSibling )
 	) {
 		return true;

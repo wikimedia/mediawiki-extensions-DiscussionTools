@@ -71,6 +71,9 @@ https://en.wikipedia.org/api/rest_v1/page/html/User_talk%3ADylsss/1058459889
 tracked-template:
 https://commons.wikimedia.org/api/rest_v1/page/html/Commons_talk%3ASPARQL_query_service
 
+tracked-template-parsoid (only the "Interface protected edit request" section):
+https://en.wikipedia.org/w/rest.php/v1/revision/1389170327/html
+
 fake-headings:
 https://pl.wikipedia.org/w/index.php?title=Wikipedia:Propozycje_do_Artyku%C5%82%C3%B3w_na_Medal/Aposto%C5%82_Pawie%C5%82&action=render
 

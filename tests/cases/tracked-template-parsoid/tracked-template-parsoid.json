@@ -1,0 +1,342 @@
+[
+	{
+		"placeholderHeading": false,
+		"type": "heading",
+		"range": [
+			"0/0/0",
+			"0/0/1"
+		],
+		"headingLevel": 3,
+		"level": 0,
+		"name": "h-FaviFake-20261127125300",
+		"id": "h-Interface_protected_edit_request-20261127125300",
+		"warnings": [],
+		"replies": [
+			{
+				"type": "comment",
+				"timestamp": "20261127125300",
+				"author": "FaviFake",
+				"range": [
+					"0/2",
+					"0/13/3/31"
+				],
+				"signatureRanges": [
+					[
+						"0/13/0",
+						"0/13/3/31"
+					]
+				],
+				"timestampRanges": [
+					[
+						"0/13/3/2",
+						"0/13/3/31"
+					]
+				],
+				"level": 1,
+				"name": "c-FaviFake-20261127125300",
+				"id": "c-FaviFake-20261127125300-Interface_protected_edit_request",
+				"warnings": [],
+				"replies": [
+					{
+						"type": "comment",
+						"timestamp": "20261127175800",
+						"author": "Sohom Datta",
+						"displayName": "Sohom",
+						"range": [
+							"0/15/0/0",
+							"0/15/0/6/31"
+						],
+						"signatureRanges": [
+							[
+								"0/15/0/3",
+								"0/15/0/6/31"
+							]
+						],
+						"timestampRanges": [
+							[
+								"0/15/0/6/2",
+								"0/15/0/6/31"
+							]
+						],
+						"level": 2,
+						"name": "c-Sohom_Datta-20261127175800",
+						"id": "c-Sohom_Datta-20261127175800-FaviFake-20261127125300",
+						"warnings": [],
+						"replies": [
+							{
+								"type": "comment",
+								"timestamp": "20261127182000",
+								"author": "Sohom Datta",
+								"displayName": "Sohom",
+								"range": [
+									"0/20/0/0/0/0",
+									"0/20/0/0/0/8/31"
+								],
+								"signatureRanges": [
+									[
+										"0/20/0/0/0/5",
+										"0/20/0/0/0/8/31"
+									]
+								],
+								"timestampRanges": [
+									[
+										"0/20/0/0/0/8/2",
+										"0/20/0/0/0/8/31"
+									]
+								],
+								"level": 3,
+								"name": "c-Sohom_Datta-20261127182000",
+								"id": "c-Sohom_Datta-20261127182000-Sohom_Datta-20261127175800",
+								"warnings": [],
+								"replies": [
+									{
+										"type": "comment",
+										"timestamp": "20261127184900",
+										"author": "Qədir",
+										"range": [
+											"0/20/0/0/0/9/0/0",
+											"0/20/0/0/0/9/0/4/31"
+										],
+										"signatureRanges": [
+											[
+												"0/20/0/0/0/9/0/1",
+												"0/20/0/0/0/9/0/4/31"
+											]
+										],
+										"timestampRanges": [
+											[
+												"0/20/0/0/0/9/0/4/2",
+												"0/20/0/0/0/9/0/4/31"
+											]
+										],
+										"level": 4,
+										"name": "c-Qədir-20261127184900",
+										"id": "c-Qədir-20261127184900-Sohom_Datta-20261127182000",
+										"warnings": [],
+										"replies": [
+											{
+												"type": "comment",
+												"timestamp": "20261127185300",
+												"author": "Sohom Datta",
+												"displayName": "Sohom",
+												"range": [
+													"0/20/0/0/0/9/0/5/0/0",
+													"0/20/0/0/0/9/0/5/0/4/31"
+												],
+												"signatureRanges": [
+													[
+														"0/20/0/0/0/9/0/5/0/1",
+														"0/20/0/0/0/9/0/5/0/4/31"
+													]
+												],
+												"timestampRanges": [
+													[
+														"0/20/0/0/0/9/0/5/0/4/2",
+														"0/20/0/0/0/9/0/5/0/4/31"
+													]
+												],
+												"level": 5,
+												"name": "c-Sohom_Datta-20261127185300",
+												"id": "c-Sohom_Datta-20261127185300-Qədir-20261127184900",
+												"warnings": [],
+												"replies": [
+													{
+														"type": "comment",
+														"timestamp": "20261127190500",
+														"author": "Qədir",
+														"range": [
+															"0/20/0/0/0/9/0/5/0/5/0/0",
+															"0/20/0/0/0/9/0/5/0/5/0/4/31"
+														],
+														"signatureRanges": [
+															[
+																"0/20/0/0/0/9/0/5/0/5/0/1",
+																"0/20/0/0/0/9/0/5/0/5/0/4/31"
+															]
+														],
+														"timestampRanges": [
+															[
+																"0/20/0/0/0/9/0/5/0/5/0/4/2",
+																"0/20/0/0/0/9/0/5/0/5/0/4/31"
+															]
+														],
+														"level": 6,
+														"name": "c-Qədir-20261127190500",
+														"id": "c-Qədir-20261127190500-Sohom_Datta-20261127185300",
+														"warnings": [],
+														"replies": []
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "comment",
+								"timestamp": "20261127191900",
+								"author": "FaviFake",
+								"range": [
+									"0/20/0/0/2/0",
+									"0/20/0/0/2/4/31"
+								],
+								"signatureRanges": [
+									[
+										"0/20/0/0/2/1",
+										"0/20/0/0/2/4/31"
+									]
+								],
+								"timestampRanges": [
+									[
+										"0/20/0/0/2/4/2",
+										"0/20/0/0/2/4/31"
+									]
+								],
+								"level": 3,
+								"name": "c-FaviFake-20261127191900",
+								"id": "c-FaviFake-20261127191900-Sohom_Datta-20261127175800",
+								"warnings": [],
+								"replies": []
+							},
+							{
+								"type": "comment",
+								"timestamp": "20261201191000",
+								"author": "HFan-WMF",
+								"range": [
+									"0/20/0/0/4/0",
+									"0/20/0/0/4/8/30"
+								],
+								"signatureRanges": [
+									[
+										"0/20/0/0/4/5",
+										"0/20/0/0/4/8/30"
+									]
+								],
+								"timestampRanges": [
+									[
+										"0/20/0/0/4/8/2",
+										"0/20/0/0/4/8/30"
+									]
+								],
+								"level": 3,
+								"name": "c-HFan-WMF-20261201191000",
+								"id": "c-HFan-WMF-20261201191000-Sohom_Datta-20261127175800",
+								"warnings": [],
+								"replies": [
+									{
+										"type": "comment",
+										"timestamp": "20261201234000",
+										"author": "Sohom Datta",
+										"displayName": "Sohom",
+										"range": [
+											"0/20/0/0/4/9/0/0",
+											"0/20/0/0/4/9/2/9/30"
+										],
+										"signatureRanges": [
+											[
+												"0/20/0/0/4/9/2/6",
+												"0/20/0/0/4/9/2/9/30"
+											]
+										],
+										"timestampRanges": [
+											[
+												"0/20/0/0/4/9/2/9/2",
+												"0/20/0/0/4/9/2/9/30"
+											]
+										],
+										"level": 4,
+										"name": "c-Sohom_Datta-20261201234000",
+										"id": "c-Sohom_Datta-20261201234000-HFan-WMF-20261201191000",
+										"warnings": [],
+										"replies": [
+											{
+												"type": "comment",
+												"timestamp": "20261202015200",
+												"author": "HFan-WMF",
+												"range": [
+													"0/20/0/0/4/9/2/10/0/0",
+													"0/20/0/0/4/9/2/10/0/6/30"
+												],
+												"signatureRanges": [
+													[
+														"0/20/0/0/4/9/2/10/0/3",
+														"0/20/0/0/4/9/2/10/0/6/30"
+													]
+												],
+												"timestampRanges": [
+													[
+														"0/20/0/0/4/9/2/10/0/6/2",
+														"0/20/0/0/4/9/2/10/0/6/30"
+													]
+												],
+												"level": 5,
+												"name": "c-HFan-WMF-20261202015200",
+												"id": "c-HFan-WMF-20261202015200-Sohom_Datta-20261201234000",
+												"warnings": [],
+												"replies": [
+													{
+														"type": "comment",
+														"timestamp": "20261202043900",
+														"author": "Sohom Datta",
+														"displayName": "Sohom",
+														"range": [
+															"0/20/0/0/4/9/2/10/0/7/0/0",
+															"0/20/0/0/4/9/2/10/0/7/0/4/30"
+														],
+														"signatureRanges": [
+															[
+																"0/20/0/0/4/9/2/10/0/7/0/1",
+																"0/20/0/0/4/9/2/10/0/7/0/4/30"
+															]
+														],
+														"timestampRanges": [
+															[
+																"0/20/0/0/4/9/2/10/0/7/0/4/2",
+																"0/20/0/0/4/9/2/10/0/7/0/4/30"
+															]
+														],
+														"level": 6,
+														"name": "c-Sohom_Datta-20261202043900",
+														"id": "c-Sohom_Datta-20261202043900-HFan-WMF-20261202015200",
+														"warnings": [],
+														"replies": []
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "comment",
+						"timestamp": "20261201174700",
+						"author": "Izno",
+						"range": [
+							"0/20/2/0",
+							"0/20/2/6/30"
+						],
+						"signatureRanges": [
+							[
+								"0/20/2/3",
+								"0/20/2/6/30"
+							]
+						],
+						"timestampRanges": [
+							[
+								"0/20/2/6/2",
+								"0/20/2/6/30"
+							]
+						],
+						"level": 2,
+						"name": "c-Izno-20261201174700",
+						"id": "c-Izno-20261201174700-FaviFake-20261127125300",
+						"warnings": [],
+						"replies": []
+					}
+				]
+			}
+		]
+	}
+]

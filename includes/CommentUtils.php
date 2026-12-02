@@ -162,6 +162,15 @@ class CommentUtils {
 			return true;
 		}
 
+		// TemplateStyles in a Parsoid wrapper span, followed by any of the others (T446807)
+		if ( $node->nextSibling &&
+			$tagName === 'span' &&
+			self::containsOnlyTemplateStyles( $node ) &&
+			self::isCommentSeparator( $node->nextSibling )
+		) {
+			return true;
+		}
+
 		// Anything marked as not containing comments
 		// {{outdent}} templates
 		// {{tracked}} templates (T313097)
@@ -179,6 +188,26 @@ class CommentUtils {
 		}
 
 		return false;
+	}
+
+	/**
+	 * Check whether the element contains at least one TemplateStyles node, and nothing else
+	 * except whitespace.
+	 */
+	private static function containsOnlyTemplateStyles( Element $node ): bool {
+		$found = false;
+		foreach ( $node->childNodes as $child ) {
+			if ( $child instanceof Element ) {
+				$childTagName = strtolower( $child->tagName );
+				if ( $childTagName !== 'link' && $childTagName !== 'style' ) {
+					return false;
+				}
+				$found = true;
+			} elseif ( !( $child instanceof Text ) || static::htmlTrim( $child->nodeValue ?? '' ) !== '' ) {
+				return false;
+			}
+		}
+		return $found;
 	}
 
 	/**

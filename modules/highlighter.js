@@ -174,6 +174,26 @@ Highlight.prototype.destroy = function () {
 };
 
 let highlightedTarget = null;
+
+/**
+ * Find a comment using the name part of a comment ID
+ *
+ * Fallback for T446807, where a CommentParser fix resulted in the parent
+ * part of some IDs to change.
+ *
+ * @param {ThreadItemSet} threadItemSet
+ * @param {string|null} id Comment ID
+ * @return {CommentItem|null} The comment, if exactly one comment has this name
+ */
+function findCommentByNameFromId( threadItemSet, id ) {
+	const match = id && id.match( /^(c-.+?-\d{14})-/ );
+	if ( !match ) {
+		return null;
+	}
+	const comments = threadItemSet.findCommentsByName( match[ 1 ] );
+	return comments.length === 1 ? comments[ 0 ] : null;
+}
+
 /**
  * Highlight the thread item(s) on the page associated with the URL hash or query string
  *
@@ -205,6 +225,25 @@ function highlightTargetComment( threadItemSet, noScroll ) {
 
 	// Single thread item not highlighted yet
 	if ( location.hash.match( /^#(c|h)-/ ) ) {
+		// Check for name-only match for broken IDs (e.g. T446807)
+		const threadItem = findCommentByNameFromId(
+			threadItemSet,
+			mw.util.percentDecodeFragment( location.hash.slice( 1 ) )
+		);
+		if ( threadItem ) {
+			// Use the current ID, so that the URL is correct if copied
+			history.replaceState( history.state, '', '#' + mw.util.escapeIdForLink( threadItem.id ) );
+			highlightedTarget = new Highlight( threadItem );
+			highlightedTarget.$element.addClass( 'ext-discussiontools-init-targetcomment' );
+			highlightedTarget.$element.addClass( 'ext-discussiontools-init-highlight-fadein' );
+			if ( !noScroll ) {
+				highlightedTarget.scrollIntoView();
+			}
+			return {
+				requested: [ threadItem.id ],
+				highlighted: [ threadItem.id ]
+			};
+		}
 		return {
 			requested: [ location.hash.slice( 1 ) ],
 			highlighted: []
