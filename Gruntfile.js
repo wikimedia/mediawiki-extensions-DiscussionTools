@@ -35,6 +35,7 @@ module.exports = function ( grunt ) {
 				'!i18n/**',
 				'i18n/en.json',
 				'i18n/qqq.json',
+				'!tests/cases/**',
 				'!lib/**',
 				'!{docs,node_modules,vendor}/**',
 				'!.git/**'
