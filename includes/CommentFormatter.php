@@ -22,7 +22,6 @@ use MediaWiki\Title\Title;
 use MediaWiki\User\UserIdentity;
 use MediaWiki\Utils\MWTimestamp;
 use Throwable;
-use Wikimedia\Assert\Assert;
 use Wikimedia\Parsoid\Core\DOMCompat;
 use Wikimedia\Parsoid\DOM\Document;
 use Wikimedia\Parsoid\DOM\Element;
@@ -98,46 +97,6 @@ class CommentFormatter {
 	}
 
 	/**
-	 * Check if the heading has attributes that can only be added using HTML syntax.
-	 *
-	 * In the Parsoid default future, we might prefer checking for stx=html.
-	 */
-	private static function isHtmlHeading( Element $h, ParserOutput $pout ): bool {
-		$contentHolder = $pout->getContentHolder();
-		if ( $contentHolder->isParsoidContent() ) {
-			// FIXME(T394005): onParserOutputPostCacheTransform is called from a
-			// ContentTextTransformStage, so DOMDataUtils::getDataParsoid isn't
-			// available.  Since getBasePageBundle may result in a conversion,
-			// assert that the content holder isn't in domFormat, which preferDom
-			// is a proxy for at the moment
-			Assert::invariant( !$contentHolder->preferDom(), 'We should be in text format' );
-			$pb = $contentHolder->getBasePageBundle();
-			$dp = $pb->parsoid['ids'][$h->getAttribute( 'id' ) ?? ''] ?? null;
-			// $dp could be stdClass or an array (or null) (T429582)
-			$dp = (array)$dp;
-			// FIXME(T100856): stx info probably shouldn't be in data-parsoid
-			return ( $dp['stx'] ?? '' ) === 'html';
-		} elseif ( $pout->getExtensionData( 'core:new-heading-attr' ) !== null ) {
-			return !$h->hasAttribute( 'data-mw-wikitext' );
-		}
-		// T428677: Temporary backward-compatibility fallback with old parser cache contents
-		foreach ( $h->attributes as $attr ) {
-			// Condition matches core HandleSectionLinks / HandleParsoidSectionLinks::isHtmlHeading
-			if (
-				// These Parsoid specific attributes shouldn't be needed
-				// anymore but test cases pass html that isn't true to
-				// when this pass runs.  Even ids aren't added to the legacy
-				// output until after the pass runs
-				!in_array( $attr->name, [ 'id', 'data-object-id', 'about', 'typeof' ], true ) &&
-				!Sanitizer::isReservedDataAttribute( $attr->name )
-			) {
-				return true;
-			}
-		}
-		return false;
-	}
-
-	/**
 	 * Add a wrapper, topic container, and subscribe link around a heading element
 	 *
 	 * @param Element $headingElement Heading element
@@ -158,8 +117,8 @@ class CommentFormatter {
 			$wrapperNode instanceof Element &&
 			DOMUtils::hasClass( $wrapperNode, 'mw-heading' )
 		) ) {
-			// Do not add the wrapper if the heading has attributes generated from wikitext (T353489).
-			if ( self::isHtmlHeading( $headingElement, $pout ) ) {
+			// Do not add the wrapper to html-syntax headings (T353489).
+			if ( !$headingElement->hasAttribute( 'data-mw-wikitext' ) ) {
 				return $headingElement;
 			}
 
