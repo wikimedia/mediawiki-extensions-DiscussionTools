@@ -24,6 +24,8 @@
 	"discussiontools-defaultsummary-reply": "Vastaus",
 	"discussiontoolsdebug-title": "Keskustelutyökalujen tietorakenne",
 	"discussiontoolsdebug-pagetitle": "Sivun otsikko",
+	"discussiontoolsdebug-parser": "Jäsennin",
+	"discussiontoolsdebug-parser-legacy": "Vanha jäsennin",
 	"discussiontoolsdebug-intro": "Tämä sivu havainnollistaa, kuinka [https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:DiscussionTools Keskustelutyökalut-laajennus] tunnistaa sivulla '''[[:$1]]''' olevat viestiketjut ja kommentit. Tätä voi hyödyntää lisäosan vianetsintään tai sen toiminnan ymmärtämiseen. Samat tiedot on saatavilla [[$2|discussiontoolspageinfo-API:ssa]].",
 	"discussiontools-desc": "Työkaluja keskustelusivujen parantamiseksi.",
 	"discussiontools-emptystate-button": "Aloita keskustelu",

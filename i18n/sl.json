@@ -16,6 +16,8 @@
 	"discussiontools-defaultsummary-reply": "odgovor",
 	"discussiontoolsdebug-title": "Podatkovna struktura orodij za razprave",
 	"discussiontoolsdebug-pagetitle": "Naslov strani",
+	"discussiontoolsdebug-parser": "Razčlenjevalnik",
+	"discussiontoolsdebug-parser-legacy": "Starejši razčlenjevalnik",
 	"discussiontoolsdebug-intro": "Ta stran prikazuje, kako [https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:DiscussionTools razširitev DiscussionTools] prepozna teme in komentarje na strani '''[[:$1]]'''. Morda vam bo koristila pri odpravljanju napak z razširitvijo ali razumevanju njenega delovanja. Enake informacije so na voljo v [[$2|API-ju discussiontoolspageinfo]].",
 	"discussiontools-desc": "Orodja za izboljšanje razpravne strani.",
 	"discussiontools-emptystate-button": "Začnite razpravo",

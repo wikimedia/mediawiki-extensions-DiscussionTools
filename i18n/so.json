@@ -12,6 +12,8 @@
 	"discussiontools-defaultsummary-reply": "Jawaab",
 	"discussiontoolsdebug-title": "Qaab-dhismeedka xogta Qalabka doodda",
 	"discussiontoolsdebug-pagetitle": "Cinwaanka bogga",
+	"discussiontoolsdebug-parser": "Falanqeeye",
+	"discussiontoolsdebug-parser-legacy": "Falanqeeyihii hore",
 	"discussiontoolsdebug-intro": "Boggan wuxuu muujinayaa sida [https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:DiscussionTools kordhinta DiscussionTools] ay u aqoonsato mawduucyada iyo faallooyinka ku jira bogga '''[[:$1]]'''. Waxa laga yaabaa inay faa’iido kuu yeelato markaad cilad-baarayso dhibaatooyinka ku jira kordhinta ama aad fahmayso sida ay u shaqeyso. Xogta la midka ah waxaa laga heli karaa [[$2|macluumaadka bogga qalabka doodda API]].",
 	"discussiontools-desc": "Qalab lagu horumarinayo bogagga wadahadalka.",
 	"discussiontools-emptystate-button": "Bilow dood",

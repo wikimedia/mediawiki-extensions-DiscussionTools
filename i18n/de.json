@@ -26,6 +26,8 @@
 	"discussiontools-defaultsummary-reply": "Antwort",
 	"discussiontoolsdebug-title": "Datenstruktur der Diskussionswerkzeuge",
 	"discussiontoolsdebug-pagetitle": "Seitenname",
+	"discussiontoolsdebug-parser": "Parser",
+	"discussiontoolsdebug-parser-legacy": "Alter Parser",
 	"discussiontoolsdebug-intro": "Diese Seite zeigt, wie die [https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:DiscussionTools DiscussionTools-Erweiterung] die Threads und Kommentare auf der Seite '''[[:$1]]''' erkennt. Es kann nützlich sein, um Probleme mit der Erweiterung zu debuggen oder zu verstehen, wie sie funktioniert. Dieselben Informationen sind in der [[$2|discussiontoolspageinfo-API]] verfügbar.",
 	"discussiontools-desc": "Werkzeuge zur Verbesserung der Diskussionsseiten.",
 	"discussiontools-emptystate-button": "Eine Diskussion beginnen",

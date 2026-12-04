@@ -12,6 +12,8 @@
 	"discussiontools-defaultsummary-reply": "Resposta",
 	"discussiontoolsdebug-title": "Estrutura de datos das ferramentas de conversa",
 	"discussiontoolsdebug-pagetitle": "Título da páxina",
+	"discussiontoolsdebug-parser": "Analizador",
+	"discussiontoolsdebug-parser-legacy": "Analizador antigo",
 	"discussiontoolsdebug-intro": "Esta páxina amosa como recoñece [https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:DiscussionTools a extensión DiscussionTools] os fíos e comentarios presentes na páxina «'''[[:$1]]'''». Podes atopalo útil ao depurares problemas coa extensión ou ao entender como funciona. A mesma información está dispoñible na [[$2|API de discussiontoolspageinfo]].",
 	"discussiontools-desc": "Ferramentas para mellorar as páxinas de conversa.",
 	"discussiontools-emptystate-button": "Iniciar unha conversa",
