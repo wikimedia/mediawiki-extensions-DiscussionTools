@@ -17,6 +17,8 @@
 	"discussiontools-defaultsummary-reply": "Respont",
 	"discussiontoolsdebug-title": "Framm roadennoù an ostilhoù kaozeal",
 	"discussiontoolsdebug-pagetitle": "Titl ar bajenn",
+	"discussiontoolsdebug-parser": "Dielfenner an ereadurezh",
+	"discussiontoolsdebug-parser-legacy": "Dielfenner kozh",
 	"discussiontoolsdebug-intro": "Diskouez a ra ar bajenn-mañ penaos e anavez an [https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:DiscussionTools astenn BinvioùKaozeal] ar c'haozeadennoù hag an evezhiadennoù a zo er bajenn '''[[:$1]]'''. Marteze e vo talvoudus deoc'h evit dizreinañ kudennoù gant an astenn pe evit kompren penaos ec'h a en-dro. An hevelep titouroù zo en [[$2|discussiontoolspageinfo API]].",
 	"discussiontools-desc": "Binvioù evit gwellaat ar pajennoù kaozeal.",
 	"discussiontools-emptystate-button": "Boulc’hañ ur gaozeadenn",

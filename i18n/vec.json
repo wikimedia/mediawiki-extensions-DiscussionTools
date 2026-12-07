@@ -15,6 +15,8 @@
 	"discussiontools-defaultsummary-reply": "Resposta",
 	"discussiontoolsdebug-title": "Strutura dei dati dei strumenti de discusion",
 	"discussiontoolsdebug-pagetitle": "Tìtoło de ła pàjina",
+	"discussiontoolsdebug-parser": "Parser",
+	"discussiontoolsdebug-parser-legacy": "Parser presedente",
 	"discussiontoolsdebug-intro": "Sta pàjina ła mostra come l'[https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:DiscussionTools estension DiscussionTools] ła riconose łe discusion e i comenti presenti inte ła pàjina '''[[:$1]]'''. Ła pol èsar ùtiłe par catar i erori de l'estension o capir come che ła funsiona. Łe stese informasion łe xe disponìbiłi inte ła [[$2|API discussiontoolspageinfo]].",
 	"discussiontools-desc": "Instrumentasion par mejorar łe voze de discusion.",
 	"discussiontools-emptystate-button": "Scominsia na discusion",

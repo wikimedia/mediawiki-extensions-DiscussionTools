@@ -21,6 +21,8 @@
 	"discussiontools-defaultsummary-reply": "Odpowiedź",
 	"discussiontoolsdebug-title": "Struktura danych narzędzi dyskusji",
 	"discussiontoolsdebug-pagetitle": "Tytuł strony",
+	"discussiontoolsdebug-parser": "Parser",
+	"discussiontoolsdebug-parser-legacy": "Starszy parser",
 	"discussiontoolsdebug-intro": "Ta strona pokazuje, w jaki sposób  [https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:DiscussionTools rozszerzenie Narzędzia dyskusji] postrzega wątki i komentarze na stronie '''[[:$1]]'''. Może to być przydatne do rozwiązywania problemów z rozszerzeniem albo do celów edukacyjnych. Te same informacje są dostępne w [[$2|API discussiontoolspageinfo]].",
 	"discussiontools-desc": "Narzędzia ułatwiające korzystanie ze stron dyskusji.",
 	"discussiontools-emptystate-button": "Rozpocznij dyskusję",

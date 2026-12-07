@@ -50,6 +50,8 @@
 	"discussiontools-defaultsummary-reply": "回复",
 	"discussiontoolsdebug-title": "讨论工具数据结构",
 	"discussiontoolsdebug-pagetitle": "页面标题",
+	"discussiontoolsdebug-parser": "解析器",
+	"discussiontoolsdebug-parser-legacy": "旧版解析器",
 	"discussiontoolsdebug-intro": "此页面演示[https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:DiscussionTools 讨论工具扩展]如何识别页面'''[[:$1]]'''上的帖子和留言。这可能对您调试该扩展的问题或理解其工作方式有所帮助。同样的信息也在[[$2|discussiontoolspageinfo API]]提供。",
 	"discussiontools-desc": "可增强讨论页面的工具。",
 	"discussiontools-emptystate-button": "发起讨论",

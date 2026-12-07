@@ -15,6 +15,8 @@
 	"discussiontools-defaultsummary-reply": "Balas",
 	"discussiontoolsdebug-title": "Struktur data alat perbincangan",
 	"discussiontoolsdebug-pagetitle": "Tajuk laman",
+	"discussiontoolsdebug-parser": "Penghurai",
+	"discussiontoolsdebug-parser-legacy": "Penghurai legasi",
 	"discussiontoolsdebug-intro": "Laman ini menunjukkan cara [https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:DiscussionTools sambungan DiscussionTools] mengenali urutan dan ulasan yang terdapat pada laman '''[[:$1]]'''. Anda mungkin mendapati ia berguna untuk penyahpepijatan isu berkaitan sambungan atau pemahaman terhadap cara ia berfungsi. Maklumat yang sama tersedia pada [[$2|API discussiontoolspageinfo]].",
 	"discussiontools-desc": "Alat untuk meningkatkan fungsi laman perbincangan.",
 	"discussiontools-emptystate-button": "Mulakan perbincangan",
