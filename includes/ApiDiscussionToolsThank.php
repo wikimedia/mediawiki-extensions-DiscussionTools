@@ -51,7 +51,7 @@ class ApiDiscussionToolsThank extends ApiThank {
 	public function execute() {
 		$user = $this->getUser();
 		$this->dieOnBadUser( $user );
-		$this->dieOnUserBlockedFromThanks( $user );
+		$this->dieOnUserBlockedFromThanks();
 
 		$params = $this->extractRequestParams();
 
