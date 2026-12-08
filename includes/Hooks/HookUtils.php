@@ -200,15 +200,7 @@ class HookUtils {
 		$extensionRegistry = ExtensionRegistry::getInstance();
 		if ( $extensionRegistry->isLoaded( 'Gadgets' ) ) {
 			$gadgetsRepo = MediaWikiServices::getInstance()->getService( 'GadgetsRepo' );
-			$match = array_search( $gadgetName, $gadgetsRepo->getGadgetIds(), true );
-			if ( $match !== false ) {
-				try {
-					return $gadgetsRepo->getGadget( $gadgetName )
-						->isEnabled( $user );
-				} catch ( \InvalidArgumentException ) {
-					return false;
-				}
-			}
+			return $gadgetsRepo->getGadgetById( $gadgetName )?->isEnabled( $user ) ?? false;
 		}
 		return false;
 	}
