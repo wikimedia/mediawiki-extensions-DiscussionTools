@@ -21,6 +21,8 @@
 	"discussiontools-defaultsummary-reply": "Απάντηση",
 	"discussiontoolsdebug-title": "Δομή δεδομένων εργαλείων συζήτησης",
 	"discussiontoolsdebug-pagetitle": "Τίτλος σελίδας",
+	"discussiontoolsdebug-parser": "Parser",
+	"discussiontoolsdebug-parser-legacy": "Παλαιός parser",
 	"discussiontoolsdebug-intro": "Αυτή η σελίδα δείχνει πώς η [https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:DiscussionTools επέκταση DiscussionTools] αναγνωρίζει τα νήματα και τα σχόλια που υπάρχουν στη σελίδα '''[[:$1]]'''. Μπορεί να σας φανεί χρήσιμο για τον εντοπισμό σφαλμάτων με την επέκταση ή για την κατανόηση του τρόπου λειτουργίας της. Οι ίδιες πληροφορίες είναι διαθέσιμες στο [[$2|discussiontoolspageinfo API]].",
 	"discussiontools-desc": "Εργαλεία για τη βελτίωση των σελίδων συζήτησης.",
 	"discussiontools-emptystate-button": "Ξεκινήστε μια συζήτηση",
