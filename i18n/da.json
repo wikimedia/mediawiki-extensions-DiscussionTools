@@ -21,6 +21,8 @@
 	"discussiontools-defaultsummary-reply": "Svar",
 	"discussiontoolsdebug-title": "Datastruktur for diskussionsværktøjer",
 	"discussiontoolsdebug-pagetitle": "Sidetitel",
+	"discussiontoolsdebug-parser": "Parser",
+	"discussiontoolsdebug-parser-legacy": "Ældre parser",
 	"discussiontoolsdebug-intro": "Denne side demonstrerer, hvordan [https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:DiscussionTools DiscussionTools-udvidelsen] genkender trådene og kommentarerne på siden '''[[:$1]]'''. Du kan finde den nyttig til at fejlfinde problemer med udvidelsen eller forstå, hvordan den fungerer. De samme oplysninger er tilgængelige i [[$2|discussiontoolspageinfo API]].",
 	"discussiontools-desc": "Værktøj til at forbedre diskussionssider",
 	"discussiontools-emptystate-button": "Start en diskussion",

@@ -26,6 +26,7 @@
 	"discussiontools-defaultsummary-reply": "Відповідь",
 	"discussiontoolsdebug-title": "Структура даних інструментів обговорення",
 	"discussiontoolsdebug-pagetitle": "Назва сторінки",
+	"discussiontoolsdebug-parser": "Парсер",
 	"discussiontoolsdebug-intro": "Ця сторінка демонструє, яким чином [https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:DiscussionTools розширення DiscussionTools] розпізнає гілки і коментарі, наявні на сторінці '''[[:$1]]'''. Це може бути корисним при відлагодженні проблем з розширенням чи розумінні того, як воно працює. Ця ж інформація доступна у [[$2|discussiontoolspageinfo API]].",
 	"discussiontools-desc": "Інструменти для покращення сторінок обговорення.",
 	"discussiontools-emptystate-button": "Почніть обговорення",

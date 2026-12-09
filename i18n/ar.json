@@ -32,6 +32,8 @@
 	"discussiontools-defaultsummary-reply": "ردّ",
 	"discussiontoolsdebug-title": "هيكل بيانات أدوات المناقشة",
 	"discussiontoolsdebug-pagetitle": "عنوان الصفحة",
+	"discussiontoolsdebug-parser": "محلل نحوي",
+	"discussiontoolsdebug-parser-legacy": "محلل قديم",
 	"discussiontoolsdebug-intro": "توضح هذه الصفحة كيف يتعرف [https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:DiscussionTools امتداد أداة النقاش] على خيط المحادثات والتعليقات الموجودة على الصفحة '''[[:$1]]'''. قد تجده مفيدًا في تصحيحُ الأخطاء المتعلقة بالامتداد أو فهم كيفية عمله. تتوفر نفس المعلومات في [[$2|discussiontoolspageinfo API]].",
 	"discussiontools-desc": "أدوات لتحسين صفحات النقاش.",
 	"discussiontools-emptystate-button": "بَدْء نقاش",
