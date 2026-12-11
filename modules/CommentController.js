@@ -171,7 +171,8 @@ CommentController.prototype.setup = function ( options ) {
 
 	options = options || {};
 
-	if ( options.mode === undefined ) {
+	// An auto-save can have no mode stored (T448039)
+	if ( !options.mode ) {
 		options.mode = mw.user.options.get( 'discussiontools-editmode' ) ||
 			( defaultVisual ? 'visual' : 'source' );
 	}

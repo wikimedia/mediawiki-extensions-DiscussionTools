@@ -281,6 +281,20 @@ function getReplyWidgetModules() {
 }
 
 /**
+ * Get the edit mode of an auto-saved comment
+ *
+ * @private
+ * @param {MemoryStorage} storage Auto-save storage of the comment
+ * @return {string|undefined} 'visual' or 'source', or undefined if not known
+ */
+function getAutoSaveMode( storage ) {
+	// Some auto-saves have no mode (T448039). Only the VE widget in visual
+	// mode made them, so the content is VE HTML.
+	return storage.get( 'mode' ) ||
+		( storage.get( 've-dochtml' ) ? 'visual' : undefined );
+}
+
+/**
  * Initialize Discussion Tools features
  *
  * @param {jQuery} $container Page container
@@ -485,7 +499,7 @@ function init( $container, state ) {
 		pageThreads.threadItems.every( ( comment, i ) => {
 			const replyStorage = new MemoryStorage( mw.storage, 'mw-ext-DiscussionTools-reply/' + comment.id, STORAGE_EXPIRY );
 			if ( replyStorage.get( 'saveable' ) ) {
-				const mode = replyStorage.get( 'mode' );
+				const mode = getAutoSaveMode( replyStorage );
 				const $link = $( commentNodes[ i ] );
 				// Wait for mobile section toggling code to be ready
 				mobilePromise.then( () => {
@@ -509,7 +523,7 @@ function init( $container, state ) {
 		} );
 		const newTopicStorage = new MemoryStorage( mw.storage, 'mw-ext-DiscussionTools-reply/' + commentUtils.NEW_TOPIC_COMMENT_ID, STORAGE_EXPIRY );
 		if ( newTopicStorage.get( 'saveable' ) || newTopicStorage.get( 'title' ) ) {
-			const mode = newTopicStorage.get( 'mode' );
+			const mode = getAutoSaveMode( newTopicStorage );
 			setupController( newTopicComment(), $( [] ), {
 				mode: mode,
 				fromAutoSave: true,
