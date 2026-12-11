@@ -901,8 +901,10 @@ ReplyWidget.prototype.onInputChange = function () {
  */
 ReplyWidget.prototype.preparePreview = function ( wikitext ) {
 	if ( this.getMode() !== 'source' ) {
-		this.commentController.previewHasSectionTitle = null;
-		this.commentController.checkSectionTitleValidity();
+		if ( this.isNewTopic ) {
+			this.commentController.previewHasSectionTitle = null;
+			this.commentController.checkSectionTitleValidity();
+		}
 		return $.Deferred().resolve().promise();
 	}
 
@@ -945,8 +947,10 @@ ReplyWidget.prototype.preparePreview = function ( wikitext ) {
 		this.$preview.html( response ? response.discussiontoolspreview.parse.text : '' );
 
 		if ( response ) {
-			this.commentController.previewHasSectionTitle = response.discussiontoolspreview.previewHasSectionTitle;
-			this.commentController.checkSectionTitleValidity();
+			if ( this.isNewTopic ) {
+				this.commentController.previewHasSectionTitle = response.discussiontoolspreview.previewHasSectionTitle;
+				this.commentController.checkSectionTitleValidity();
+			}
 
 			mw.config.set( response.discussiontoolspreview.parse.jsconfigvars );
 			mw.loader.load( response.discussiontoolspreview.parse.modulestyles );
