@@ -35,6 +35,7 @@
 	"discussiontools-emptystate-title-user-anon": "{{GENDER:|Welcome}} to this talk page",
 	"discussiontools-emptystate-title-user-temp": "Start a discussion {{GENDER:{{PAGENAME}}|with}} {{PAGENAME}}",
 	"discussiontools-error-comment-conflict": "{{GENDER:|Your}} comment could not be saved, because someone else commented at the same time as you. Please try again, or refresh the page to view the latest comments.",
+	"discussiontools-error-autosave-not-restored": "{{GENDER:|Your}} draft comment could not be restored because of an error.",
 	"discussiontools-error-comment-disappeared": "Could not find the comment {{GENDER:|you're}} replying to on the page. It might have been deleted or moved to another page.",
 	"discussiontools-error-comment-disappeared-reload": "Please {{GENDER:|refresh}} the page and try again.",
 	"discussiontools-error-comment-is-transcluded": "The \"{{int:discussiontools-replylink}}\" link cannot be used to reply to this comment. To reply, please {{GENDER:|use}} the full page editor by clicking \"$1\".",

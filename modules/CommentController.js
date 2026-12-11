@@ -272,7 +272,60 @@ CommentController.prototype.setup = function ( options ) {
 
 		mw.track( 'editAttemptStep', { action: 'ready' } );
 		mw.track( 'editAttemptStep', { action: 'loaded' } );
+	} ).catch( ( error ) => {
+		// The handler above for getTranscludedFromSource() rejects without an Error.
+		// That failure is already handled.
+		if ( error instanceof Error ) {
+			this.onSetupError( error, options );
+		}
 	} );
+};
+
+/**
+ * Handle an unexpected error while the reply widget is created or set up
+ *
+ * Tear down the controller, so that the user can still use the other reply links on the page.
+ *
+ * @internal
+ * @param {Error} error
+ * @param {Object} [options] Options given to #setup
+ */
+CommentController.prototype.onSetupError = function ( error, options ) {
+	options = options || {};
+
+	mw.errorLogger.logError( error, 'error.discussiontools' );
+	mw.track( 'editAttemptStep', {
+		action: 'abort',
+		type: 'preinit'
+	} );
+
+	this.onReplyWidgetTeardown();
+
+	if ( options.fromAutoSave ) {
+		// Keep the draft in storage by default. A later fix can possibly restore it.
+		const discardButton = new OO.ui.ButtonWidget( {
+			label: mw.msg( this.threadItem.isNewTopic ?
+				'discussiontools-replywidget-abandontopic-discard' :
+				'discussiontools-replywidget-abandon-discard'
+			),
+			flags: [ 'destructive' ]
+		} );
+		const notificationPromise = mw.notify(
+			$( '<div>' ).append(
+				$( '<p>' ).text( mw.msg( 'discussiontools-error-autosave-not-restored' ) ),
+				discardButton.$element
+			),
+			{ type: 'error', autoHide: false }
+		);
+		discardButton.on( 'click', () => {
+			this.storage.clear();
+			notificationPromise.then( ( notification ) => {
+				notification.close();
+			} );
+		} );
+	} else {
+		OO.ui.alert( error.toString(), { size: 'medium' } );
+	}
 };
 
 /**

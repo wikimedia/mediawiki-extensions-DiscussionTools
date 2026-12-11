@@ -50,6 +50,7 @@
 	"discussiontools-emptystate-title-user-anon": "Heading shown on empty IP user talk pages.\n\n{{Related|Talk page introduction}}",
 	"discussiontools-emptystate-title-user-temp": "Heading shown on empty temporary account talk pages.\n\n{{Related|Talk page introduction}}",
 	"discussiontools-error-comment-conflict": "Error message of a comment conflict.\n\nSimilar messages:\n* {{msg-mw|visualeditor-editconflict}}\n* {{msg-mw|twocolconflict-split-tour-dialog-message-single-column-view}}\n* {{msg-mw|discussiontools-error-comment-disappeared}}",
+	"discussiontools-error-autosave-not-restored": "Error message shown as a notification when the page loads and the reply tool cannot restore an auto-saved draft comment. The draft stays saved in the browser, unless the user clicks the button below the message: {{msg-mw|discussiontools-replywidget-abandon-discard}} or {{msg-mw|discussiontools-replywidget-abandontopic-discard}}.",
 	"discussiontools-error-comment-disappeared": "Error message.",
 	"discussiontools-error-comment-disappeared-reload": "Prompt to reload the page, sometimes show after {{msg-mw|discussiontools-error-comment-disappeared}}",
 	"discussiontools-error-comment-is-transcluded": "Error message. Parameter: $1 – text of the 'Edit'/'Edit source' tab\n\nCopy <nowiki>{{int:discussiontools-replylink}}</nowiki> into your translation. It will be shown as {{msg-mw|discussiontools-replylink}}",

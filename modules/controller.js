@@ -420,7 +420,13 @@ function init( $container, state ) {
 			} );
 		} );
 
-		commentController.setup( options );
+		try {
+			commentController.setup( options );
+		} catch ( error ) {
+			// Without this, a bad auto-save can stop init() and all reply links
+			commentController.onSetupError( error, options );
+			return;
+		}
 		if ( lastControllerScrollOffset ) {
 			$( document.documentElement ).scrollTop(
 				$( document.documentElement ).scrollTop() +
