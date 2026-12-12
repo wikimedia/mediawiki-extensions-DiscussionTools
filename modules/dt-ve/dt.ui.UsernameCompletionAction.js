@@ -242,9 +242,18 @@ MWUsernameCompletionAction.prototype.getHeaderLabel = function ( input, suggesti
 MWUsernameCompletionAction.prototype.insertCompletion = function ( word, range ) {
 	const prefix = mw.msg( 'discussiontools-replywidget-mention-prefix' ),
 		suffix = mw.msg( 'discussiontools-replywidget-mention-suffix' ),
-		title = mw.Title.newFromText( word, mw.config.get( 'wgNamespaceIds' ).user );
+		userNamespace = mw.config.get( 'wgNamespaceIds' ).user,
+		parsedTitle = mw.Title.newFromText( word, userNamespace );
+
+	// The user can type or paste the name with a "User:" prefix. Remove it, or the
+	// link target gets the prefix two times.
+	if ( parsedTitle && parsedTitle.getNamespaceId() === userNamespace ) {
+		word = parsedTitle.getMainText();
+	}
 
 	if ( this.surface.getMode() === 'source' ) {
+		// Use the same title as dm.MWPingNode, which always puts the name in the User namespace
+		const title = mw.Title.makeTitle( userNamespace, word );
 		// TODO: this should be configurable per-wiki so that e.g. custom templates can be used
 		word = prefix + '[[' + title.getPrefixedText() + '|' + word + ']]' + suffix;
 		return MWUsernameCompletionAction.super.prototype.insertCompletion.call( this, word, range );
