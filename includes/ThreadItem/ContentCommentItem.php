@@ -3,10 +3,10 @@
 namespace MediaWiki\Extension\DiscussionTools\ThreadItem;
 
 use DateTimeImmutable;
+use MediaWiki\Config\Config;
 use MediaWiki\Extension\DiscussionTools\CommentModifier;
 use MediaWiki\Extension\DiscussionTools\CommentUtils;
 use MediaWiki\Extension\DiscussionTools\ImmutableRange;
-use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\Sanitizer;
 use MediaWiki\Title\Title;
 use Wikimedia\Parsoid\Core\DOMCompat;
@@ -22,6 +22,7 @@ class ContentCommentItem extends ContentThreadItem implements CommentItem {
 	}
 
 	/**
+	 * @param Config $config
 	 * @param int $level
 	 * @param ImmutableRange $range
 	 * @param bool|string $transcludedFrom
@@ -35,6 +36,7 @@ class ContentCommentItem extends ContentThreadItem implements CommentItem {
 	 * @param ?string $displayName Comment author's display name
 	 */
 	public function __construct(
+		private readonly Config $config,
 		int $level, ImmutableRange $range, $transcludedFrom,
 		private array $signatureRanges,
 		private readonly array $timestampRanges,
@@ -123,8 +125,7 @@ class ContentCommentItem extends ContentThreadItem implements CommentItem {
 		foreach ( $links as $link ) {
 			$href = $link->getAttribute( 'href' );
 			if ( $href ) {
-				$siteConfig = MediaWikiServices::getInstance()->getMainConfig();
-				$title = Title::newFromText( CommentUtils::getTitleFromUrl( $href, $siteConfig ) );
+				$title = Title::newFromText( CommentUtils::getTitleFromUrl( $href, $this->config ) );
 				if ( $title && $title->inNamespace( NS_USER ) ) {
 					// TODO: Consider returning User objects
 					$users[] = $title;

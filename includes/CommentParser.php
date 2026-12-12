@@ -987,6 +987,7 @@ class CommentParser {
 				}
 
 				$curComment = new ContentCommentItem(
+					$this->config,
 					$level,
 					$range,
 					$transcludedFrom,

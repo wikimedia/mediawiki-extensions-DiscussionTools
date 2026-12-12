@@ -25,13 +25,16 @@ class ContentThreadItemTest extends IntegrationTestCase {
 	public function testGetAuthorsOrThreadItemsBelow(
 		array $thread, array $expectedAuthorsBelow, array $expectedThreadItemIdsBelow
 	): void {
+		$config = $this->getServiceContainer()->getMainConfig();
 		$doc = $this->createDocument( '' );
 		$node = $doc->createElement( 'div' );
 		$range = new ImmutableRange( $node, 0, $node, 0 );
 
-		$makeThreadItem = static function ( array $arr ) use ( &$makeThreadItem, $range ): ContentThreadItem {
+		$makeThreadItem = static function ( array $arr )
+			use ( $config, &$makeThreadItem, $range ): ContentThreadItem {
 			if ( $arr['type'] === 'comment' ) {
 				$item = new ContentCommentItem(
+					$config,
 					1, $range, false, [], [], new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) ),
 					$arr['author'],
 					$arr['displayName'] ?? null
