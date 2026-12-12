@@ -14,7 +14,6 @@ use MediaWiki\Extension\DiscussionTools\BatchModifyElements;
 use MediaWiki\Extension\DiscussionTools\CommentFormatter;
 use MediaWiki\Hook\GetDoubleUnderscoreIDsHook;
 use MediaWiki\MainConfigNames;
-use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\Hook\ParserAfterTidyHook;
 use MediaWiki\Parser\Hook\ParserOutputPostCacheTransformHook;
 use MediaWiki\Parser\Parser;
@@ -142,7 +141,7 @@ class ParserHooks implements
 		// we also don't want to try to do the post-processing if we're getting a page from the cache that
 		// doesn't yet hold its title.
 		if ( $output->getTitle() !== null &&
-			MediaWikiServices::getInstance()->getMainConfig()->get( MainConfigNames::UsePostprocCacheLegacy ) ) {
+			$this->config->get( MainConfigNames::UsePostprocCacheLegacy ) ) {
 			return;
 		}
 		// Don't invoke this hook from the ::parseExtensionTagAsTopLevelDoc()
