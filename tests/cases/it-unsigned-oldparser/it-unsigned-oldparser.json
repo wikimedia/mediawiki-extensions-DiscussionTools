@@ -3,8 +3,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"21/0/0",
-			"21/0/1"
+			"21/0",
+			"21/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -73,8 +73,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"27/1/0",
-			"27/1/1"
+			"27/0",
+			"27/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -168,8 +168,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"33/0/0",
-			"33/0/1"
+			"33/0",
+			"33/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -265,8 +265,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"39/0/0",
-			"39/0/1"
+			"39/0",
+			"39/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -308,8 +308,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"45/0/0",
-			"45/0/1"
+			"45/0",
+			"45/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -376,8 +376,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"52/1/0",
-			"52/1/1"
+			"52/0",
+			"52/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -581,8 +581,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"60/1/0",
-			"60/1/1"
+			"60/0",
+			"60/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -703,8 +703,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"66/1/0",
-			"66/1/1"
+			"66/0",
+			"66/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -797,8 +797,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"74/0/0",
-			"74/0/1"
+			"74/0",
+			"74/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -838,8 +838,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"78/0/0",
-			"78/0/1"
+			"78/0",
+			"78/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -985,8 +985,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"88/0/0",
-			"88/0/1"
+			"88/0",
+			"88/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -1029,8 +1029,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"97/0/0",
-			"97/0/1"
+			"97/0",
+			"97/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -1043,8 +1043,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"108/0/0",
-			"108/0/1"
+			"108/0",
+			"108/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -1111,8 +1111,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"114/0/0",
-			"114/0/1"
+			"114/0",
+			"114/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -1179,8 +1179,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"120/0/0",
-			"120/0/1"
+			"120/0",
+			"120/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -1247,8 +1247,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"126/0/0",
-			"126/0/1"
+			"126/0",
+			"126/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -1585,8 +1585,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"134/0/0",
-			"134/0/1"
+			"134/0",
+			"134/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -1628,8 +1628,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"141/0/0",
-			"141/0/1"
+			"141/0",
+			"141/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -1696,8 +1696,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"147/0/0",
-			"147/0/1"
+			"147/0",
+			"147/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -1845,8 +1845,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"153/0/0",
-			"153/0/1"
+			"153/0",
+			"153/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -1994,8 +1994,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"159/0/0",
-			"159/0/1"
+			"159/0",
+			"159/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -2037,8 +2037,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"165/0/0",
-			"165/0/1"
+			"165/0",
+			"165/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -2106,8 +2106,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"171/0/0",
-			"171/0/1"
+			"171/0",
+			"171/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -2475,8 +2475,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"181/0/0",
-			"181/0/1"
+			"181/0",
+			"181/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -2547,8 +2547,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"191/0/0",
-			"191/0/1"
+			"191/0",
+			"191/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -2588,8 +2588,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"195/0/0",
-			"195/0/1"
+			"195/0",
+			"195/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -2683,8 +2683,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"201/1/0",
-			"201/1/1"
+			"201/0",
+			"201/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -2779,8 +2779,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"207/0/0",
-			"207/0/1"
+			"207/0",
+			"207/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -2822,8 +2822,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"214/0/0",
-			"214/0/1"
+			"214/0",
+			"214/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -2865,8 +2865,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"221/0/0",
-			"221/0/1"
+			"221/0",
+			"221/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -2987,8 +2987,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"227/0/0",
-			"227/0/1"
+			"227/0",
+			"227/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -3055,8 +3055,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"234/0/0",
-			"234/0/1"
+			"234/0",
+			"234/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
@@ -3178,8 +3178,8 @@
 		"placeholderHeading": false,
 		"type": "heading",
 		"range": [
-			"240/0/0",
-			"240/0/1"
+			"240/0",
+			"240/2"
 		],
 		"headingLevel": 2,
 		"level": 0,
