@@ -5,6 +5,8 @@ namespace MediaWiki\Extension\DiscussionTools;
 use MediaWiki\Api\ApiBase;
 use MediaWiki\Api\ApiMain;
 use MediaWiki\Api\ApiUsageException;
+use MediaWiki\Block\BlockManager;
+use MediaWiki\Block\DeferredBlockMaterializer;
 use MediaWiki\Extension\DiscussionTools\Hooks\HookUtils;
 use MediaWiki\Extension\DiscussionTools\ThreadItem\ContentCommentItem;
 use MediaWiki\Extension\Thanks\Api\ApiThank;
@@ -40,8 +42,18 @@ class ApiDiscussionToolsThank extends ApiThank {
 		private readonly RevisionLookup $revisionLookup,
 		private readonly UserFactory $userFactory,
 		TempUserDetailsLookup $tempUserDetailsLookup,
+		BlockManager $blockManager,
+		DeferredBlockMaterializer $deferredBlockMaterializer,
 	) {
-		parent::__construct( $main, $action, $permissionManager, $storage, $tempUserDetailsLookup );
+		parent::__construct(
+			$main,
+			$action,
+			$permissionManager,
+			$storage,
+			$tempUserDetailsLookup,
+			$blockManager,
+			$deferredBlockMaterializer
+		);
 	}
 
 	/**

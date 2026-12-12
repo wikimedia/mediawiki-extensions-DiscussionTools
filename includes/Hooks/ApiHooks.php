@@ -39,6 +39,8 @@ class ApiHooks implements
 						'RevisionLookup',
 						'UserFactory',
 						'TempUserDetailsLookup',
+						'BlockManager',
+						'DeferredBlockMaterializer',
 					]
 				]
 			);
