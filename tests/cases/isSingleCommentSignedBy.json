@@ -10,14 +10,14 @@
 		"msg": "Simple message [with heading]",
 		"title": "Talk:A",
 		"user": "X",
-		"html": "<h2><span class=\"mw-headline\" id=\"Foo\">Foo</span></h2>\n<p>bar\n</p>",
+		"html": "<h2 data-mw-anchor=\"Foo\" data-mw-wikitext=\"\">Foo</h2>\n<p>bar\n</p>",
 		"expected": false
 	},
 	{
 		"msg": "Simple message [with empty heading]",
 		"title": "Talk:A",
 		"user": "X",
-		"html": "<h2><span class=\"mw-headline\" id=\"\"></span></h2>\n<p>bar\n</p>",
+		"html": "<h2 data-mw-anchor=\"\" data-mw-wikitext=\"\"></h2>\n<p>bar\n</p>",
 		"expected": false
 	},
 	{
@@ -38,14 +38,14 @@
 		"msg": "Already signed [with heading]",
 		"title": "Talk:A",
 		"user": "X",
-		"html": "<h2><span class=\"mw-headline\" id=\"Foo\">Foo</span></h2>\n<p>bar <a href=\"/wiki/User:X\" title=\"User:X\">X</a> (<a href=\"/wiki/User_talk:X\" title=\"User talk:X\">talk</a>) 00:01, 1 January 2020 (UTC)\n</p>",
+		"html": "<h2 data-mw-anchor=\"Foo\" data-mw-wikitext=\"\">Foo</h2>\n<p>bar <a href=\"/wiki/User:X\" title=\"User:X\">X</a> (<a href=\"/wiki/User_talk:X\" title=\"User talk:X\">talk</a>) 00:01, 1 January 2020 (UTC)\n</p>",
 		"expected": true
 	},
 	{
 		"msg": "Already signed [with heading, prefixed by unsigned text]",
 		"title": "Talk:A",
 		"user": "X",
-		"html": "<p>foo\n</p><h2><span class=\"mw-headline\" id=\"Foo\">Foo</span></h2>\n<p>bar <a href=\"/wiki/User:X\" title=\"User:X\">X</a> (<a href=\"/wiki/User_talk:X\" title=\"User talk:X\">talk</a>) 00:01, 1 January 2020 (UTC)\n</p>",
+		"html": "<p>foo\n</p><h2 data-mw-anchor=\"Foo\" data-mw-wikitext=\"\">Foo</h2>\n<p>bar <a href=\"/wiki/User:X\" title=\"User:X\">X</a> (<a href=\"/wiki/User_talk:X\" title=\"User talk:X\">talk</a>) 00:01, 1 January 2020 (UTC)\n</p>",
 		"expected": true
 	},
 	{

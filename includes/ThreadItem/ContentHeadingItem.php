@@ -57,7 +57,6 @@ class ContentHeadingItem extends ContentThreadItem implements HeadingItem {
 	 *
 	 * In Parsoid HTML, it is stored in the `<hN id>` attribute.
 	 * In legacy parser HTML, it is stored in the `<hN data-mw-anchor>` attribute.
-	 * In integration tests and in JS, things are a little bit wilder than that.
 	 */
 	public function getLinkableId(): string {
 		$headline = $this->getHeadlineNode();
@@ -65,13 +64,10 @@ class ContentHeadingItem extends ContentThreadItem implements HeadingItem {
 	}
 
 	/**
-	 * Return the node on which the ID attribute is set.
-	 *
-	 * @return Element Headline node, normally a `<h1>`-`<h6>` element (unless it's a placeholder heading).
-	 *   In integration tests and in JS, it can be a `<span class="mw-headline">` (see T363031).
+	 * Return the headline node of this item, normally a `<h1>`-`<h6>` element
+	 * (unless it's a placeholder heading).
 	 */
 	public function getHeadlineNode(): Element {
-		// This value comes from CommentUtils::getHeadlineNode(), this function just guarantees the type
 		$headline = $this->getRange()->startContainer;
 		Assert::precondition( $headline instanceof Element, 'HeadingItem refers to an element node' );
 		return $headline;

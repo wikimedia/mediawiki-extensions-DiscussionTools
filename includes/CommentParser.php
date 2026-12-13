@@ -878,7 +878,7 @@ class CommentParser {
 		);
 		while ( $node = $treeWalker->nextNode() ) {
 			if ( $node instanceof Element && preg_match( '/^h([1-6])$/i', $node->tagName, $match ) ) {
-				$headingNode = CommentUtils::getHeadlineNode( $node );
+				$headingNode = $node;
 				$range = new ImmutableRange(
 					$headingNode, 0, $headingNode, $headingNode->childNodes->length
 				);

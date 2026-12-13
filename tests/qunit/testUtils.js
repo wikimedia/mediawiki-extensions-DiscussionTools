@@ -22,11 +22,7 @@ module.exports.overrideMwConfig = function ( config ) {
  * @return {Element}
  */
 module.exports.getThreadContainer = function ( doc ) {
-	// In tests created from Parsoid output, comments are contained directly in <body>.
-	// In tests created from old parser output, comments are contained in <div class="mw-parser-output">.
-	const body = doc.body;
-	const wrapper = body.querySelector( 'div.mw-parser-output' );
-	return wrapper || body;
+	return doc.body;
 };
 
 /**

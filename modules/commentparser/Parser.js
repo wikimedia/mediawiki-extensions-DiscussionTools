@@ -871,7 +871,7 @@ Parser.prototype.buildThreadItems = function () {
 	while ( ( node = treeWalker.nextNode() ) ) {
 		let match;
 		if ( node.tagName && ( match = node.tagName.match( /^h([1-6])$/i ) ) ) {
-			const headingNode = commentUtils.getHeadlineNode( node );
+			const headingNode = node;
 			range = {
 				startContainer: headingNode,
 				startOffset: 0,

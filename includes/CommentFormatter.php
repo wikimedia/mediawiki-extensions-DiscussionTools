@@ -330,12 +330,7 @@ class CommentFormatter {
 				$headline = $threadItem->getHeadlineNode();
 				$headline->setAttribute( 'data-mw-thread-id', $threadItem->getId() );
 				if ( $threadItem->getHeadingLevel() === 2 ) {
-					// Hack for tests (T363031), $headline should already be a <h2>
-					$headingElement = CommentUtils::closestElement( $headline, [ 'h2' ] );
-
-					if ( $headingElement ) {
-						static::handleHeading( $headingElement, $pout, $threadItem, $tocInfo );
-					}
+					static::handleHeading( $headline, $pout, $threadItem, $tocInfo );
 				}
 			} elseif ( $threadItem instanceof ContentCommentItem ) {
 				$replyButtons = $doc->createElement( 'span' );

@@ -47,7 +47,6 @@ HeadingItem.prototype.getLinkableTitle = function () {
  *
  * In Parsoid HTML, it is stored in the `<hN id>` attribute.
  * In legacy parser HTML, it is stored in the `<hN data-mw-anchor>` attribute.
- * In integration tests and in JS, things are a little bit wilder than that.
  */
 HeadingItem.prototype.getLinkableId = function () {
 	const headline = this.range.startContainer;

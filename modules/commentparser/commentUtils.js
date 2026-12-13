@@ -282,32 +282,6 @@ function getTranscludedFromElement( node ) {
 }
 
 /**
- * Given a heading node, return the node on which the ID attribute is set.
- *
- * @param {HTMLElement} heading Heading node (`<h1>`-`<h6>`)
- * @return {HTMLElement}
- */
-function getHeadlineNode( heading ) {
-	// This code assumes that $wgFragmentMode is [ 'html5', 'legacy' ] or [ 'html5' ]
-	let headline = heading;
-
-	if ( headline.hasAttribute( 'data-mw-comment-start' ) ) {
-		// JS only: Support output from the PHP CommentFormatter
-		headline = headline.parentNode;
-	}
-
-	if ( !headline.getAttribute( 'id' ) ) {
-		// JS only: Support output after HandleSectionLinks OutputTransform has been applied
-		headline = headline.querySelector( '.mw-headline' );
-		if ( !headline ) {
-			headline = heading;
-		}
-	}
-
-	return headline;
-}
-
-/**
  * Trim ASCII whitespace, as defined in the HTML spec.
  *
  * @param {string} str
@@ -685,7 +659,6 @@ module.exports = {
 	getCoveredSiblings: getCoveredSiblings,
 	getFullyCoveredSiblings: getFullyCoveredSiblings,
 	getTranscludedFromElement: getTranscludedFromElement,
-	getHeadlineNode: getHeadlineNode,
 	htmlTrim: htmlTrim,
 	getTitleFromUrl: getTitleFromUrl,
 	linearWalk: linearWalk,

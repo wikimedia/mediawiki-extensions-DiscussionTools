@@ -15,6 +15,7 @@ use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Title\NamespaceInfo;
 use MediaWiki\Title\TitleParser;
+use Wikimedia\Assert\Assert;
 use Wikimedia\Parsoid\Core\DOMCompat;
 use Wikimedia\Parsoid\DOM\Document;
 use Wikimedia\Parsoid\DOM\Element;
@@ -26,6 +27,12 @@ trait TestUtils {
 	 * Create a Document from a string.
 	 */
 	protected static function createDocument( string $html ): Document {
+		if ( !str_contains( $html, '<body' ) ) {
+			// When the given HTML fragment starts with a <meta> or <style> element, it is placed in the
+			// automatically generated <head> rather than <body>, and breaks our assumptions. (T273234)
+			// DOMUtils::parseHTML() also has this workaround, but we don't want to rely on that.
+			$html = '<body>' . $html . '</body>';
+		}
 		return DOMUtils::parseHTML( $html );
 	}
 
@@ -33,11 +40,7 @@ trait TestUtils {
 	 * Return the node that is expected to contain thread items.
 	 */
 	protected static function getThreadContainer( Document $doc ): Element {
-		// In tests created from Parsoid output, comments are contained directly in <body>.
-		// In tests created from old parser output, comments are contained in <div class="mw-parser-output">.
-		$body = DOMCompat::getBody( $doc );
-		$wrapper = DOMCompat::querySelector( $body, 'div.mw-parser-output' );
-		return $wrapper ?: $body;
+		return DOMCompat::getBody( $doc );
 	}
 
 	/**
@@ -88,6 +91,8 @@ trait TestUtils {
 	 * Write HTML to path
 	 */
 	protected static function overwriteHtmlFile( string $relPath, Element $container, string $origRelPath ): void {
+		Assert::precondition( strtolower( $container->tagName ) === 'body', 'Expected <body>' );
+
 		// Do not use $doc->saveHtml(), it outputs an awful soup of HTML entities for documents with
 		// non-ASCII characters
 		$html = file_get_contents( __DIR__ . '/../' . $origRelPath );
@@ -104,22 +109,14 @@ trait TestUtils {
 		// Quote \ and $ in the replacement text
 		$quotedNewInnerHtml = strtr( $newInnerHtml, [ '\\' => '\\\\', '$' => '\\$' ] );
 
-		if ( strtolower( $container->tagName ) === 'body' ) {
-			if ( str_contains( $html, '<body' ) ) {
-				$html = preg_replace(
-					'`(<body[^>]*>)(.*)(</body>)`s',
-					'$1' . $quotedNewInnerHtml . '$3',
-					$html
-				);
-			} else {
-				$html = $newInnerHtml;
-			}
-		} else {
+		if ( str_contains( $html, '<body' ) ) {
 			$html = preg_replace(
-				'`(<div class="mw-parser-output">)(.*)(</div>)`s',
+				'`(<body[^>]*>)(.*)(</body>)`s',
 				'$1' . $quotedNewInnerHtml . '$3',
 				$html
 			);
+		} else {
+			$html = $newInnerHtml;
 		}
 
 		file_put_contents( __DIR__ . '/../' . $relPath, $html );
