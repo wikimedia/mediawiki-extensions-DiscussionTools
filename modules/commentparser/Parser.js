@@ -1024,14 +1024,13 @@ Parser.prototype.truncateForId = function ( text ) {
  * @return {string}
  */
 Parser.prototype.computeId = function ( threadItem, previousItems ) {
-	let id, headline;
+	let id;
 
 	if ( threadItem instanceof HeadingItem && threadItem.placeholderHeading ) {
 		// The range points to the root note, using it like below results in silly values
 		id = 'h-';
 	} else if ( threadItem instanceof HeadingItem ) {
-		headline = threadItem.range.startContainer;
-		id = 'h-' + this.truncateForId( headline.getAttribute( 'id' ) || '' );
+		id = 'h-' + this.truncateForId( threadItem.getLinkableId() );
 	} else if ( threadItem instanceof CommentItem ) {
 		id = 'c-' + this.truncateForId( threadItem.author || '' ).replace( / /g, '_' ) + '-' + threadItem.getTimestampString();
 	} else {
@@ -1042,8 +1041,7 @@ Parser.prototype.computeId = function ( threadItem, previousItems ) {
 	// in one edit, or within a minute), append sequential numbers
 	const threadItemParent = threadItem.parent;
 	if ( threadItemParent instanceof HeadingItem && !threadItemParent.placeholderHeading ) {
-		headline = threadItemParent.range.startContainer;
-		id += '-' + this.truncateForId( headline.getAttribute( 'id' ) || '' );
+		id += '-' + this.truncateForId( threadItemParent.getLinkableId() );
 	} else if ( threadItemParent instanceof CommentItem ) {
 		id += '-' + this.truncateForId( threadItemParent.author || '' ).replace( / /g, '_' ) + '-' + threadItemParent.getTimestampString();
 	}

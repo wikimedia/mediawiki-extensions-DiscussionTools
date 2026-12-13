@@ -30,8 +30,7 @@ HeadingItem.prototype.getLinkableTitle = function () {
 	let title = '';
 	// If this comment is in 0th section, there's no section title for the edit summary
 	if ( !this.placeholderHeading ) {
-		const headline = this.range.startContainer;
-		const id = headline.getAttribute( 'id' );
+		const id = this.getLinkableId();
 		if ( id ) {
 			// Replace underscores with spaces to undo Sanitizer::escapeIdInternal().
 			// This assumes that $wgFragmentMode is [ 'html5', 'legacy' ] or [ 'html5' ],
@@ -41,6 +40,18 @@ HeadingItem.prototype.getLinkableTitle = function () {
 		// else: Not a real section, probably just HTML markup in wikitext
 	}
 	return title;
+};
+
+/**
+ * Return the ID found on the headline node, if it has one.
+ *
+ * In Parsoid HTML, it is stored in the `<hN id>` attribute.
+ * In legacy parser HTML, it is stored in the `<hN data-mw-anchor>` attribute.
+ * In integration tests and in JS, things are a little bit wilder than that.
+ */
+HeadingItem.prototype.getLinkableId = function () {
+	const headline = this.range.startContainer;
+	return headline.getAttribute( 'id' ) || headline.getAttribute( 'data-mw-anchor' ) || '';
 };
 
 /**
