@@ -97,12 +97,22 @@ class RefetchParsoidTestCases extends Maintenance {
 				}
 			}
 
+			// Ensure the file ends with exactly one newline
+			$newHtml = rtrim( $newHtml, "\r\n" ) . "\n";
+
 			$oldText = $this->getNormalizedText( $oldDoc );
 			$newText = $this->getNormalizedText( $newDoc );
 			if ( $oldText !== $newText ) {
 				// Templates are expanded at their current version, or the test case was edited by hand
 				$this->output( '  Warning: text content changed (' . mb_strlen( $oldText ) . ' to ' .
 					mb_strlen( $newText ) . " characters), check the diff\n" );
+			}
+
+			// These metadata change often, avoid updating files if not needed
+			$ignored = '/http-equiv="x-mediawiki-render-id" content="[^"]+"|data-mw-parsoid-version="[^"]+"/';
+			if ( preg_replace( $ignored, '', $oldHtml ) === preg_replace( $ignored, '', $newHtml ) ) {
+				$this->output( "  Unchanged except for metadata, skipping\n" );
+				continue;
 			}
 
 			file_put_contents( $path, $newHtml );
@@ -148,7 +158,8 @@ class RefetchParsoidTestCases extends Maintenance {
 			return null;
 		}
 		$about = $doc->documentElement->getAttribute( 'about' ) ?? '';
-		if ( !preg_match( '#^(?:https?:)?//([^/]+)/wiki/Special:Redirect/revision/(\d+)$#', $about, $m ) ) {
+		// The "Special:Redirect" part of the path is localized
+		if ( !preg_match( '#^(?:https?:)?//([^/]+)/wiki/[^/]+/revision/(\d+)$#', $about, $m ) ) {
 			return null;
 		}
 		[ , $host, $revId ] = $m;
