@@ -110,7 +110,7 @@ class CommentFormatterTest extends IntegrationTestCase {
 
 		// The authors must use the same IDs as the signature markers. The order is not important.
 		preg_match_all( '/data-mw-comment-sig="([^"]*)"/', $preprocessed, $matches );
-		$idsFromMarkers = array_map( 'htmlspecialchars_decode', $matches[1] );
+		$idsFromMarkers = array_map( htmlspecialchars_decode( ... ), $matches[1] );
 		$idsFromAuthors = array_keys( $pout->getExtensionData( 'DiscussionTools-signatureAuthors' ) );
 		sort( $idsFromMarkers );
 		sort( $idsFromAuthors );

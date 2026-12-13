@@ -109,7 +109,7 @@ class LanguageData {
 					$convText = $langConv->translate( $text, $variant );
 					return $convText;
 				}, $timezoneAbbrs ),
-				array_map( 'strtoupper', $timezoneAbbrs )
+				array_map( strtoupper( ... ), $timezoneAbbrs )
 			);
 		}
 

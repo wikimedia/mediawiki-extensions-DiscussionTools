@@ -85,7 +85,7 @@ class PersistRevisionThreadItems extends Maintenance {
 		$nsInfo = $services->getNamespaceInfo();
 		$signatureNamespaces = array_values( array_filter(
 			$nsInfo->getValidNamespaces(),
-			[ $nsInfo, 'wantSignatures' ]
+			$nsInfo->wantSignatures( ... )
 		) );
 		$qb->leftJoin( 'page_props', null, [
 			'pp_propname' => 'newsectionlink',
