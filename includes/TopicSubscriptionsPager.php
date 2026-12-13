@@ -83,7 +83,6 @@ class TopicSubscriptionsPager extends TablePager {
 	 * @inheritDoc
 	 */
 	public function formatValue( $field, $value ) {
-		/** @var stdClass $row */
 		$row = $this->mCurrentRow;
 
 		switch ( $field ) {
