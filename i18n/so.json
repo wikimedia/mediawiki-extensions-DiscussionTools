@@ -32,6 +32,7 @@
 	"discussiontools-emptystate-title-user-anon": "{{GENDER:|Ku soo dhawoow}} boggan wadahadalka",
 	"discussiontools-emptystate-title-user-temp": "Bilow dood {{GENDER:{{PAGENAME}}|la}} {{PAGENAME}}",
 	"discussiontools-error-comment-conflict": "{{GENDER:|Faalladaada}} lama kaydin karo, sababtoo ah qof kale ayaa isla waqtigaas faallay. Fadlan mar kale isku day, ama dib u cusboonaysii bogga si aad u aragto faallooyinka ugu dambeeyay.",
+	"discussiontools-error-autosave-not-restored": "{{GENDER:|Faalladaada}} qabyada ah dib looma soo celin karin cilad awgeed.",
 	"discussiontools-error-comment-disappeared": "Faallada {{GENDER:|aad}} ka jawaabeyso lagama helin bogga. Waxaa laga yaabaa in la tirtiray ama loo wareejiyay bog kale.",
 	"discussiontools-error-comment-disappeared-reload": "Fadlan {{GENDER:|dib u cusboonaysii}} bogga oo isku day mar kale.",
 	"discussiontools-error-comment-is-transcluded": "Xiriirka \"{{int:discussiontools-replylink}}\" looma isticmaali karo in lagu jawaabo faalladan. Si aad uga jawaabto, fadlan {{GENDER:|isticmaal}} tifaftiraha bogga oo dhammaystiran adigoo gujinaya \"$1\".",

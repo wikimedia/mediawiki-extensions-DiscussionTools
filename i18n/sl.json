@@ -36,6 +36,7 @@
 	"discussiontools-emptystate-title-user-anon": "{{GENDER:|Pozdravljeni}} na tej pogovorni strani",
 	"discussiontools-emptystate-title-user-temp": "Začnite pogovor z {{GENDER:{{PAGENAME}}|uporabnikom|uporabnico|uporabnikom_ico}} {{PAGENAME}}",
 	"discussiontools-error-comment-conflict": "{{GENDER:|Vašega}} komentarja ni bilo mogoče shraniti, ker je stran sočasno z vami komentiral še nekdo drug. Prosimo, poskusite znova ali stran znova osvežite, da si ogledate najnovejše komentarje.",
+	"discussiontools-error-autosave-not-restored": "{{GENDER:|Vašega}} osnutka komentarja ni bilo mogoče obnoviti zaradi napake.",
 	"discussiontools-error-comment-disappeared": "Komentarja, na katerega {{GENDER:|odgovarjate}}, na tej strani ni bilo mogoče najti. Morda je bil izbrisan ali prestavljen na drugo stran.",
 	"discussiontools-error-comment-disappeared-reload": "Prosimo, {{GENDER:|osvežite}} stran znova in poskusite znova.",
 	"discussiontools-error-comment-is-transcluded": "Povezave »{{int:discussiontools-replylink}}« ni mogoče uporabiti za odgovor na ta komentar. Za odgovor {{GENDER:|uporabite}} urejevalnik celotne strani, tako da kliknete »$1«.",

@@ -41,6 +41,7 @@
 	"discussiontools-emptystate-title-user-anon": "Witaj na stronie dyskusji",
 	"discussiontools-emptystate-title-user-temp": "Rozpocznij dyskusję z{{GENDER:{{PAGENAME}}| użytkownikiem| użytkowniczką|}} {{PAGENAME}}",
 	"discussiontools-error-comment-conflict": "Twój komentarz nie mógł zostać zapisany, ponieważ ktoś napisał komentarz w tej samej chwili, co Ty. Spróbuj ponownie lub odśwież stronę, aby zobaczyć najnowsze komentarze.",
+	"discussiontools-error-autosave-not-restored": "Nie udało się przywrócić {{GENDER:|Twojego}} szkicu komentarza, ponieważ wystąpił błąd.",
 	"discussiontools-error-comment-disappeared": "Nie udało się odnaleźć na tej stronie komentarza, na który odpowiadasz. Mógł zostać usunięty lub przeniesiony na inną stronę.",
 	"discussiontools-error-comment-disappeared-reload": "Odśwież stronę i spróbuj ponownie.",
 	"discussiontools-error-comment-is-transcluded": "Link „{{int:discussiontools-replylink}}” nie może być użyty, aby odpowiedzieć na ten komentarz. Aby to zrobić, użyj edytora całej strony, klikając „$1”.",

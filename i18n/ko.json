@@ -24,6 +24,8 @@
 	"discussiontools-defaultsummary-reply": "답변",
 	"discussiontoolsdebug-title": "토론 도구 데이터 구조",
 	"discussiontoolsdebug-pagetitle": "문서 제목",
+	"discussiontoolsdebug-parser": "파서",
+	"discussiontoolsdebug-parser-legacy": "레거시 파서",
 	"discussiontoolsdebug-intro": "이 문서는 [https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:DiscussionTools DiscussionTools 확장 기능]이 문서 '''[[:$1]]'''에 있는 스레드와 댓글을 인식하는 방법을 보여줍니다. 이 문서는 확장 기능 관련 문제를 디버깅하거나 작동 방식을 이해하는 데 유용할 수 있습니다. 동일한 정보는 [[$2|discussiontoolspageinfo API]]에서도 확인할 수 있습니다.",
 	"discussiontools-desc": "토론 문서를 향상시키는 도구입니다.",
 	"discussiontools-emptystate-button": "토론 시작하기",

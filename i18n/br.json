@@ -37,6 +37,7 @@
 	"discussiontools-emptystate-title-user-anon": "{{GENDER:|Donemat}} er bajenn kaozeal-mañ",
 	"discussiontools-emptystate-title-user-temp": "Boulc’hañ ur gaozeadenn {{GENDER:{{PAGENAME}}|gant}} {{PAGENAME}}",
 	"discussiontools-error-comment-conflict": "Dic'hallus eo bet enrollañ {{GENDER:|hoc’h}} evezhiadenn rak un den all en deus skrivet unan all war an dro ganeoc'h. Klaskit en-dro mar plij, pe freskait ar bajenn evit gwelet an evezhiadennoù diwezhañ.",
+	"discussiontools-error-autosave-not-restored": "N'eo ket bet assavet brouilhed ho evezhiadenn en abeg d'ur fazi.",
 	"discussiontools-error-comment-disappeared": "Dic'hallus eo bet kavout an evezhiadenn {{GENDER:|emaoc’h}} o respont dezhi er bajenn. Marteze eo bet diverket pe dilec’hiet d’ur bajenn all.",
 	"discussiontools-error-comment-disappeared-reload": "{{GENDER:|Freskait}} ar bajenn ha klaskit en-dro mar plij.",
 	"discussiontools-error-comment-is-transcluded": "Ne c’heller ket implijout al liamm \"{{int:discussiontools-replylink}}\" evit respont d’an evezhiadenn-mañ. Evit respont, {{GENDER:|implijit}} aozer pajennoù klok dre glikañ war \"$1\".",

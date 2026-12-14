@@ -32,6 +32,7 @@
 	"discussiontools-emptystate-title-user-anon": "{{GENDER:|Dámosche}} a benvida a esta páxina de conversa",
 	"discussiontools-emptystate-title-user-temp": "Iniciar unha conversa {{GENDER:{{PAGENAME}}|con}} {{PAGENAME}}",
 	"discussiontools-error-comment-conflict": "Non se puido gardar o {{GENDER:|teu}} comentario porque alguén deixou outro comentario ao mesmo tempo ca ti. Inténtao de novo ou actualiza a páxina para ollar os últimos comentarios.",
+	"discussiontools-error-autosave-not-restored": "Non se puido restaurar o {{GENDER:|teu}} comentario en borrador por mor dun erro.",
 	"discussiontools-error-comment-disappeared": "Non puidemos atopar na páxina o comentario ao que {{GENDER:|estás}} respondendo. Se cadra eliminárono ou trasladárono a outra páxina.",
 	"discussiontools-error-comment-disappeared-reload": "{{GENDER:|Actualiza}} a páxina e inténtao de novo.",
 	"discussiontools-error-comment-is-transcluded": "Non se pode utilizar a ligazón «{{int:discussiontools-replylink}}» para responder a este comentario. Para responderes, {{GENDER:|usa}} o editor completo da páxina premendo en «$1».",

@@ -38,6 +38,7 @@
 	"discussiontools-emptystate-title-user-anon": "Bu müzakirə səhifəsinə xoş gəlmisiniz",
 	"discussiontools-emptystate-title-user-temp": "{{PAGENAME}} {{GENDER:{{PAGENAME}}|ilə}} müzakirə başladın",
 	"discussiontools-error-comment-conflict": "{{GENDER:|Şərhiniz}} saxlanıla bilmədi, çünki sizinlə eyni vaxtda başqa istifadəçi şərh yazdı. Yenidən cəhd edin və ya son şərhləri görmək üçün səhifəni yenidən yükləyin.",
+	"discussiontools-error-autosave-not-restored": "Xəta səbəbindən {{GENDER:|qaralama şərhiniz}}  bərpa edilə bilmədi.",
 	"discussiontools-error-comment-disappeared": "Səhifədə {{GENDER:|cavablandırdığınız}} şərh tapılmadı. O, silinmiş və ya başqa bir səhifəyə köçürülmüş ola bilər.",
 	"discussiontools-error-comment-disappeared-reload": "Səhifəni {{GENDER:|yenidən yükləyin}} və təkrar cəhd edin.",
 	"discussiontools-error-comment-is-transcluded": "\"{{int:discussiontools-replylink}}\" keçidi bu şərhə cavab vermək üçün istifadə edilə bilməz. Zəhmət olmasa, cavab vermək üçün \"$1\" düyməsinə klikləyib redaktora keçin.",

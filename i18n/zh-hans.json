@@ -70,6 +70,7 @@
 	"discussiontools-emptystate-title-user-anon": "{{GENDER:|欢迎}}来到此讨论页",
 	"discussiontools-emptystate-title-user-temp": "发起{{GENDER:{{PAGENAME}}|与}}{{PAGENAME}}的讨论",
 	"discussiontools-error-comment-conflict": "因为有人与您同时发布留言，所以{{GENDER:|您的}}留言无法保存。请重试，或刷新页面查看最新留言。",
+	"discussiontools-error-autosave-not-restored": "由于出现错误，无法恢复您的{{GENDER:|您的}}留言草稿。",
 	"discussiontools-error-comment-disappeared": "无法在页面上找到{{GENDER:|您}}要回复的留言。它可能已被删除或移动到其他页面。",
 	"discussiontools-error-comment-disappeared-reload": "请{{GENDER:|刷新}}页面后重试。",
 	"discussiontools-error-comment-is-transcluded": "“{{int:discussiontools-replylink}}”链接无法用于回复该留言。要回复，请点击“$1”{{GENDER:|使用}}完整页面编辑器。",
