@@ -2,9 +2,15 @@
 
 namespace MediaWiki\Extension\DiscussionTools\Maintenance;
 
+use MediaWiki\CommentStore\CommentStoreComment;
+use MediaWiki\Content\TextContent;
+use MediaWiki\Content\WikitextContent;
 use MediaWiki\Json\FormatJson;
 use MediaWiki\Maintenance\Maintenance;
+use MediaWiki\Revision\SlotRecord;
 use MediaWiki\Status\Status;
+use MediaWiki\Title\Title;
+use MediaWiki\User\User;
 use Wikimedia\Parsoid\DOM\Document;
 use Wikimedia\Parsoid\DOM\Element;
 use Wikimedia\Parsoid\Utils\DOMCompat;
@@ -17,7 +23,7 @@ if ( $IP === false ) {
 require_once "$IP/maintenance/Maintenance.php";
 
 /**
- * Fetch the test case HTML again from the production wiki that the test cases came from.
+ * Fetch the test case HTML again from the source each test case came from.
  *
  * Parsoid test cases are fetched from the Parsoid REST API. The source revision is read
  * from the <html about="…/Special:Redirect/revision/N"> attribute. If the top-level sections
@@ -27,6 +33,10 @@ require_once "$IP/maintenance/Maintenance.php";
  * which exposes the wikitext parser output before the OutputTransform pipeline runs. The source
  * revision is taken from the corresponding Parsoid test case, or the LEGACY_SOURCES constant.
  * The fetched HTML is stored as-is, without a <div class="mw-parser-output"> wrapper.
+ *
+ * Synthetic test cases (which have no production source) can have a .wikitext source file next to
+ * the HTML; they are recreated by saving it to a page on the local wiki and fetching the rendered
+ * HTML back. See tests/cases/LOCAL_WIKI.md.
  */
 class RefetchTestCases extends Maintenance {
 
@@ -97,6 +107,24 @@ class RefetchTestCases extends Maintenance {
 	private const USER_AGENT =
 		'DiscussionTools test case refetch (https://www.mediawiki.org/wiki/Extension:DiscussionTools)';
 
+	/** Prefix of the local wiki page titles used for test cases that have no title in the listings */
+	private const LOCAL_PAGE_PREFIX = 'DiscussionTools test cases/';
+
+	/**
+	 * Map of test case file to .wikitext source (both relative to tests/), for cases whose source
+	 * is not named after them because several cases share a single file.
+	 */
+	private const WIKITEXT_SOURCES = [
+		'cases/dt-tags-oldparser/dt-tags-oldparser.html' =>
+			'cases/dt-tags-oldparser/dt-tags.wikitext',
+		'cases/dt-tags-parsoid/dt-tags-parsoid.html' =>
+			'cases/dt-tags-oldparser/dt-tags.wikitext',
+		'cases/heading-style-oldparser/heading-style-oldparser.html' =>
+			'cases/heading-style-oldparser/heading-style.wikitext',
+		'cases/heading-style-parsoid/heading-style-parsoid.html' =>
+			'cases/heading-style-oldparser/heading-style.wikitext',
+	];
+
 	public function __construct() {
 		parent::__construct();
 		$this->addDescription( 'Fetch the DiscussionTools test case HTML again from production' );
@@ -107,6 +135,7 @@ class RefetchTestCases extends Maintenance {
 	public function execute() {
 		$testsDir = dirname( __DIR__ ) . '/tests';
 		$only = $this->getArgs();
+		$listingTitles = $this->getListingTitles( "$testsDir/cases" );
 
 		foreach ( $this->getTestCaseFiles( $testsDir ) as $relPath ) {
 			if ( $only && !in_array( $relPath, $only, true ) ) {
@@ -116,7 +145,35 @@ class RefetchTestCases extends Maintenance {
 			$oldHtml = file_get_contents( $path );
 			$oldDoc = DOMUtils::parseHTML( $oldHtml );
 
-			if ( $this->isParsoidHtml( $oldDoc ) ) {
+			$wikitext = $this->getLocalWikitext( $relPath, $testsDir );
+			if ( $wikitext !== null ) {
+				// Synthetic test case: recreate it on the local wiki, under the page title from the
+				// test case listings if one exists, or a title derived from the fixture path otherwise
+				$title = $listingTitles[$relPath]
+					?? self::LOCAL_PAGE_PREFIX . preg_replace( '/\.html$/', '', basename( $relPath ) );
+				$this->output( "$relPath\n  Local page: $title\n" );
+				if ( isset( self::SKIPPED_CASES[$relPath] ) ) {
+					$this->output( '  Skipped: ' . self::SKIPPED_CASES[$relPath] . "\n" );
+					continue;
+				}
+				if ( $this->hasOption( 'dry-run' ) ) {
+					continue;
+				}
+				$revId = $this->createLocalPage( $title, $wikitext, $relPath );
+				if ( $revId === null ) {
+					continue;
+				}
+				if ( $this->isParsoidHtml( $oldDoc ) ) {
+					$url = $this->getWikiServerUrl() . "/rest.php/v1/revision/$revId/html";
+					$fetcher = fn () => $this->fetch( $url );
+				} else {
+					$url = $this->getWikiServerUrl() . '/api.php';
+					$fetcher = fn () => $this->fetchLegacyParserOutput( [
+						'local' => true,
+						'title' => $title,
+					] );
+				}
+			} elseif ( $this->isParsoidHtml( $oldDoc ) ) {
 				$url = $this->getSourceUrl( $oldDoc );
 				if ( !$url ) {
 					continue;
@@ -214,6 +271,97 @@ class RefetchTestCases extends Maintenance {
 	}
 
 	/**
+	 * Get the wikitext source of a test case, if it has one (a .wikitext file with the same name
+	 * as the HTML file, in the same directory).
+	 */
+	private function getLocalWikitext( string $relPath, string $testsDir ): ?string {
+		if ( isset( self::WIKITEXT_SOURCES[$relPath] ) ) {
+			$source = "$testsDir/" . self::WIKITEXT_SOURCES[$relPath];
+			return is_file( $source ) ? file_get_contents( $source ) : null;
+		}
+		$wikitextFile = preg_replace( '/\.html$/', '.wikitext', "$testsDir/$relPath" );
+		return is_file( $wikitextFile ) ? file_get_contents( $wikitextFile ) : null;
+	}
+
+	/**
+	 * Base URL (including the script path) of the wiki this script is running against.
+	 */
+	private function getWikiServerUrl(): string {
+		$config = $this->getServiceContainer()->getMainConfig();
+		$server = (string)$config->get( 'Server' );
+		if ( str_starts_with( $server, '//' ) ) {
+			// Protocol-relative URLs cannot be used for HTTP requests
+			$server = 'http:' . $server;
+		}
+		return rtrim( $server . (string)$config->get( 'ScriptPath' ), '/' );
+	}
+
+	/**
+	 * Collect the page titles from the test case listings (the JSON files in tests/cases/),
+	 * as a map of test case HTML path (relative to tests/) to page title.
+	 *
+	 * @return array<string, string>
+	 */
+	private function getListingTitles( string $casesDir ): array {
+		$titles = [];
+		foreach ( glob( "$casesDir/*.json" ) ?: [] as $file ) {
+			$list = FormatJson::decode( (string)file_get_contents( $file ), true );
+			if ( !is_array( $list ) ) {
+				continue;
+			}
+			foreach ( $list as $entry ) {
+				if ( !is_array( $entry ) ) {
+					continue;
+				}
+				if ( is_string( $entry['dom'] ?? null ) && is_string( $entry['title'] ?? null ) ) {
+					$titles[$entry['dom']] ??= $entry['title'];
+				}
+			}
+		}
+		return $titles;
+	}
+
+	/**
+	 * Create (or update) a page with the wikitext of a test case on the local wiki,
+	 * and return the id of the new revision.
+	 */
+	private function createLocalPage( string $titleString, string $wikitext, string $relPath ): ?int {
+		$title = Title::newFromText( $titleString );
+		if ( !$title ) {
+			$this->error( "  Invalid title: $titleString\n" );
+			return null;
+		}
+		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( $title );
+
+		// Reuse the current revision if the wikitext is unchanged, so that re-runs don't create new
+		// revisions (which would change the revision-specific metadata in the fetched HTML).
+		// Compare against the normalized text, because saving trims it via ContentHandler::prepareSave().
+		$revId = (int)$page->getLatest();
+		$content = $revId ? $page->getContent() : null;
+		if ( $content instanceof WikitextContent
+			&& $content->getText() === TextContent::normalizeLineEndings( $wikitext ) ) {
+			return $revId;
+		}
+
+		$user = User::newSystemUser( User::MAINTENANCE_SCRIPT_USER, [ 'steal' => true ] );
+		if ( !$user ) {
+			$this->error( "  Failed to get the system user for editing pages\n" );
+			return null;
+		}
+		$updater = $page->newPageUpdater( $user );
+		$updater->setContent( SlotRecord::MAIN, new WikitextContent( $wikitext ) );
+		$rev = $updater->saveRevision(
+			CommentStoreComment::newUnsavedComment( "Update source of the $relPath test case" ),
+			EDIT_SUPPRESS_RC
+		);
+		if ( $rev === null ) {
+			$this->error( $updater->getStatus() );
+			return null;
+		}
+		return $rev->getId();
+	}
+
+	/**
 	 * Check if the HTML is Parsoid HTML (has the mw:htmlVersion meta element).
 	 */
 	private function isParsoidHtml( Document $doc ): bool {
@@ -274,15 +422,18 @@ class RefetchTestCases extends Maintenance {
 	/**
 	 * Get the action=parse API URL of a legacy source, for display.
 	 *
-	 * @param array{host: string, revId?: int, title?: string, variant?: string, replace?: array} $source
+	 * @param array{local?: bool, host?: string, revId?: int, title?: string, variant?: string, replace?: array} $source
 	 */
 	private function getLegacySourceUrl( array $source ): string {
 		$query = $this->getLegacyQuery( $source );
-		return 'https://' . $source['host'] . '/w/api.php?' . http_build_query( $query );
+		$base = isset( $source['local'] ) ? $this->getWikiServerUrl() . '/api.php'
+			: ( isset( $source['host'] ) ? 'https://' . $source['host'] . '/w/api.php' :
+				throw new \RuntimeException( '`host` or `local` required' ) );
+		return $base . '?' . http_build_query( $query );
 	}
 
 	/**
-	 * @param array{host: string, revId?: int, title?: string, variant?: string, replace?: array} $source
+	 * @param array{local?: bool, host?: string, revId?: int, title?: string, variant?: string, replace?: array} $source
 	 * @return string[]
 	 */
 	private function getLegacyQuery( array $source ): array {
@@ -310,7 +461,7 @@ class RefetchTestCases extends Maintenance {
 	 * Fetch the legacy wikitext parser output (before the OutputTransform pipeline) of a source
 	 * revision with action=parse&prop=parseroutput (T428786).
 	 *
-	 * @param array{host: string, revId?: int, title?: string, variant?: string, replace?: array} $source
+	 * @param array{local?: bool, host?: string, revId?: int, title?: string, variant?: string, replace?: array} $source
 	 */
 	private function fetchLegacyParserOutput( array $source ): ?string {
 		$url = $this->getLegacySourceUrl( $source );
@@ -333,10 +484,19 @@ class RefetchTestCases extends Maintenance {
 		return $html;
 	}
 
-	private function fetch( string $url ): ?string {
+	/**
+	 * @param string $url
+	 * @param array<string, string>|null $postData If given, send a POST request with these form fields
+	 */
+	private function fetch( string $url, ?array $postData = null ): ?string {
+		$options = [ 'userAgent' => self::USER_AGENT, 'timeout' => 120 ];
+		if ( $postData !== null ) {
+			$options['method'] = 'POST';
+			$options['postData'] = $postData;
+		}
 		$request = $this->getServiceContainer()->getHttpRequestFactory()->create(
 			$url,
-			[ 'userAgent' => self::USER_AGENT, 'timeout' => 120 ],
+			$options,
 			__METHOD__
 		);
 		$status = $request->execute();

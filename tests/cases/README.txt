@@ -7,9 +7,11 @@ To fetch the HTML of the test cases again from production, run:
 
      php maintenance/run.php extensions/DiscussionTools/maintenance/refetchTestCases.php
 
-This only changes test cases from a production wiki revision. Use --dry-run to list them,
-or give the paths of test case files (e.g. cases/en-big-parsoid/en-big-parsoid.html) to fetch
-only these. Then update the expected outputs as above.
+This only re-fetches test cases that have a known production source (the ones without one,
+which have a .wikitext file next to the HTML, are recreated on a local wiki — see
+LOCAL_WIKI.md). Use --dry-run to list them, or give the paths of specific test case files
+(e.g. cases/en-big-parsoid/en-big-parsoid.html) to fetch only these.
+Then update the expected outputs as above.
 
 
 The input HTML files were saved from:
