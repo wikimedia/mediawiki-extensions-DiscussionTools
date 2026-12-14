@@ -144,25 +144,13 @@
 		"data": "../data/enwiki-data.json"
 	},
 	{
-		"name": "For parser cache",
-		"title": "Talk:For parser cache",
-		"dom": "cases/for-parser-cache/for-parser-cache.html",
+		"name": "Heading with a quote",
+		"title": "Talk:Heading with a \" quote",
+		"dom": "cases/heading-quote/heading-quote.html",
 		"expected": {
-			"legacy": "cases/for-parser-cache/for-parser-cache-formatted-legacy.html",
-			"desktop": "cases/for-parser-cache/for-parser-cache-formatted-desktop.html",
-			"mobile": "cases/for-parser-cache/for-parser-cache-formatted-mobile.html"
-		},
-		"config": "../data/enwiki-config.json",
-		"data": "../data/enwiki-data.json"
-	},
-	{
-		"name": "For parser cache (new)",
-		"title": "Talk:For parser cache",
-		"dom": "cases/for-parser-cache-new/for-parser-cache-new.html",
-		"expected": {
-			"legacy": "cases/for-parser-cache-new/for-parser-cache-new-formatted-legacy.html",
-			"desktop": "cases/for-parser-cache-new/for-parser-cache-new-formatted-desktop.html",
-			"mobile": "cases/for-parser-cache-new/for-parser-cache-new-formatted-mobile.html"
+			"legacy": "cases/heading-quote/heading-quote-formatted-legacy.html",
+			"desktop": "cases/heading-quote/heading-quote-formatted-desktop.html",
+			"mobile": "cases/heading-quote/heading-quote-formatted-mobile.html"
 		},
 		"config": "../data/enwiki-config.json",
 		"data": "../data/enwiki-data.json"

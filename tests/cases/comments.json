@@ -278,5 +278,13 @@
 		"expected": "../cases/suppressed-talk/suppressed-talk.json",
 		"config": "../data/enwiki-config.json",
 		"data": "../data/enwiki-data.json"
+	},
+	{
+		"name": "Heading with a quote",
+		"title": "Talk:Heading with a \" quote",
+		"dom": "cases/heading-quote/heading-quote.html",
+		"expected": "../cases/heading-quote/heading-quote.json",
+		"config": "../data/enwiki-config.json",
+		"data": "../data/enwiki-data.json"
 	}
 ]

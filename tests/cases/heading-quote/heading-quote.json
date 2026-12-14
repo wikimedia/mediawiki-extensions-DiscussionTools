@@ -1,0 +1,43 @@
+[
+	{
+		"placeholderHeading": false,
+		"type": "heading",
+		"range": [
+			"0/0",
+			"0/2"
+		],
+		"headingLevel": 2,
+		"level": 0,
+		"name": "h-Matma_Rex-2021-02-24T19:24:00.000Z",
+		"id": "h-Heading_with_a_\"_quote-2021-02-24T19:24:00.000Z",
+		"warnings": [],
+		"replies": [
+			{
+				"type": "comment",
+				"timestamp": "2021-02-24T19:24:00.000Z",
+				"author": "Matma Rex",
+				"range": [
+					"2/0",
+					"2/4/31"
+				],
+				"signatureRanges": [
+					[
+						"2/1",
+						"2/4/31"
+					]
+				],
+				"timestampRanges": [
+					[
+						"2/4/2",
+						"2/4/31"
+					]
+				],
+				"level": 1,
+				"name": "c-Matma_Rex-2021-02-24T19:24:00.000Z",
+				"id": "c-Matma_Rex-2021-02-24T19:24:00.000Z-Heading_with_a_\"_quote",
+				"warnings": [],
+				"replies": []
+			}
+		]
+	}
+]
