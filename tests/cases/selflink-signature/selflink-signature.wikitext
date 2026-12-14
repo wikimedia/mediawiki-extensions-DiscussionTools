@@ -1,0 +1,2 @@
+== Topic ==
+Comment signed on own talk page, with custom signature that links only to this talk page. Link label is also custom. [[Dyskusja_wikipedysty:Ed|Custom talk link label]] 21:06, 21 sie 2019 (CEST)

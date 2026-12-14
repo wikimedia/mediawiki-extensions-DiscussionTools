@@ -1,0 +1,10 @@
+== split test case ==
+aaa '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)
+
+* bbb '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)
+** ddd '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)
+* test '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:36, 22 January 2020 (UTC)
+** ccc
+
+ccc '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)
+

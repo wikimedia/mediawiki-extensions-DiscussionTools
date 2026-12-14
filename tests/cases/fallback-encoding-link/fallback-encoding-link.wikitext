@@ -1,0 +1,11 @@
+== ''Katona infobox'' sablon formátuma ==
+
+[[Wikipédia:Kocsmafal (műszaki)#Katona infobox sablon formátuma|Kocsmafal-Műszaki vitalapról]]-ról idemásoltam a javaslatot:
+
+[[Kray Pál]] szócikkben láttam, de nyilván minden „Katona infobox” sablonnál ugyanígy van: Az okker mezőben a kék (linkelt) dátumok, a fehér írásjelekkel tarkítva = borzasztóan néz ki. Aki ért hozzá, kérem, fésülje meg a sablont: vagy minden szöveg legyen fehér vagy fekete (a dátumok ne legyenek linkek), vagy az egész dátum-sor legyen kék. (Saját javaslatom az volna, hogy a dátumok ne az okker fejlécbe, hanem inkább lejjebbe, a többi normál mező-adat közé kerüljenek). Köszönöm! [[Szerkesztő:Akela|Akela]] <sup>[[Szerkesztővita:Akela|vita]]</sup> 2009. június 25., 12:46 (CEST)
+:Így OK? – <span style="font-family:Lucida Console,serif">[[Szerkesztő:Hunyadym|Hunyadym]] </span>[[Fájl:Sinnbild Eisenbahn.svg|Hunyadym|20px]]<sup>[[Szerkesztővita:Hunyadym|Vita]]</sup> 2009. június 25., 13:01 (CEST)
+Egyébként elég nagy káosz van a sablont használó lapok között. Esetleg átnéznéd? [http://hu.wikipedia.org/w/index.php?title=Speci%E1lis:Mi_hivatkozik_erre/Sablon:Katona_infobox&limit=200&hidelinks=1] – <span style="font-family:Lucida Console,serif">[[Szerkesztő:Hunyadym|Hunyadym]] </span>[[Fájl:Sinnbild Eisenbahn.svg|Hunyadym|20px]]<sup>[[Szerkesztővita:Hunyadym|Vita]]</sup> 2009. június 25., 13:04 (CEST)
+
+Meg így elég hülyén néz ki, hogy a születési hely és a halálozási hely külön van, de a születési dátum a halálozásival egyben. Ráadásul a paraméternevek sem logikusak. – <span style="font-family:Lucida Console,serif">[[Szerkesztő:Hunyadym|Hunyadym]] </span>[[Fájl:Sinnbild Eisenbahn.svg|Hunyadym|20px]]<sup>[[Szerkesztővita:Hunyadym|Vita]]</sup> 2009. június 25., 13:07 (CEST)
+
+Kösz az utánajárást, és a javítást. (A Sablon:Katona infobox sorait tényleg komolyabban át kellene dolgozni, logikusan, születési hely, idő, halálozási hely, idő, stb. Nem merek nekiugrani, mert ez sokfelé használt sablon, aztán az összes hivatkozást át kell javítani, a formázáshoz meg nem nagyon értek...) Feladom a javaslatot a Hadtudományi Műhelynek. Üdv. [[Szerkesztő:Akela|Akela]] <sup>[[Szerkesztővita:Akela|vita]]</sup> 2009. június 25., 16:35 (CEST)

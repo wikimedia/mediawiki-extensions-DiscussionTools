@@ -1,0 +1,70 @@
+== paragraph ==
+blah blah '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)
+
+== preformatted ==
+ blah blah '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)
+
+== div with one comment ==
+<div style="background: beige;">
+blah blah '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)
+</div>
+
+== two divs with one comment ==
+<div style="background: beige;">
+blah
+</div>
+<div style="background: beige;">
+blah blah '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)
+</div>
+
+== div with one comment, and some HTML comments ==
+<div style="background: beige;">
+''hello''<br />
+<small>blah blah '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)</small><!-- blah -->
+</div><!-- blah -->
+
+== two divs with one comment, and some HTML comments ==
+<div style="background: beige;">
+blah
+</div>
+<!-- blah -->
+<div style="background: beige;">
+blah blah '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)
+</div><!-- blah -->
+
+== div with one comment, ends with a list ==
+<div style="background: beige;">
+hello
+
+* blah blah '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)
+</div>
+
+== div with one comment, starts with a list ==
+<div style="background: beige;">
+* hello
+
+blah blah '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)
+</div>
+
+== table with one comment ==
+{| border="1"
+|
+blah blah '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)
+|}
+
+== div with multiple comments ==
+<div style="background: beige;">
+blah blah '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)
+
+: blah blah '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)
+blah blah '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)
+</div>
+
+== table with multiple comments ==
+{| border="1"
+|
+blah blah '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)
+
+: blah blah '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)
+blah blah '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 23:19, 22 January 2020 (UTC)
+|}

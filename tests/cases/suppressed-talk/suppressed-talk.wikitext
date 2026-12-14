@@ -1,0 +1,31 @@
+== No talk section ==
+<div class="mw-notalk">
+* Vote 1. [[User:DTDummyUserAlice|DTDummyUserAlice]] ([[User_talk:DTDummyUserAlice|talk]]) 13:30, 10 March 2022 (UTC)
+* Vote 2. [[User:DTDummyUserBob|DTDummyUserBob]] ([[User_talk:DTDummyUserBob|talk]]) 13:40, 10 March 2022 (UTC)
+* Vote 3. [[User:DTDummyUserEve|DTDummyUserEve]] ([[User_talk:DTDummyUserEve|talk]]) 13:50, 10 March 2022 (UTC)
+</div>
+<div class="mw-archivedtalk" style="background: lightblue; padding: 20px; border: 1px solid blue;">
+== Archived section ==
+Comment 1. [[User:DTDummyUserAlice|DTDummyUserAlice]] ([[User_talk:DTDummyUserAlice|talk]]) 14:30, 10 March 2022 (UTC)
+
+: Comment 2. [[User:DTDummyUserBob|DTDummyUserBob]] ([[User_talk:DTDummyUserBob|talk]]) 14:40, 10 March 2022 (UTC)
+:: Comment 3. [[User:DTDummyUserEve|DTDummyUserEve]] ([[User_talk:DTDummyUserEve|talk]]) 14:50, 10 March 2022 (UTC)
+</div>
+
+== Normal talk section ==
+Comment 4 [[User:DTDummyUserAlice|DTDummyUserAlice]] ([[User_talk:DTDummyUserAlice|talk]]) 15:30, 10 March 2022 (UTC)
+
+: Comment 5. [[User:DTDummyUserBob|DTDummyUserBob]] ([[User_talk:DTDummyUserBob|talk]]) 15:40, 10 March 2022 (UTC)
+:: Comment 6. [[User:DTDummyUserEve|DTDummyUserEve]] ([[User_talk:DTDummyUserEve|talk]]) 15:50, 10 March 2022 (UTC)
+
+== Talk section with notalk fragments ==
+<div class="mw-notalk" style="border: 1px solid black;">notalk before a comment (e.g. <nowiki>{{edit protected}}</nowiki>)</div>
+Comment 7 [[User:DTDummyUserAlice|DTDummyUserAlice]] ([[User_talk:DTDummyUserAlice|talk]]) 16:30, 10 March 2022 (UTC)
+
+<div class="mw-notalk" style="border: 1px solid black;">notalk after a comment (e.g. <nowiki>{{reflist-talk}}</nowiki>)</div>
+
+: <span class="mw-notalk" style="border: 1px solid black;">notalk before a comment, inline</span> Comment 8. [[User:DTDummyUserBob|DTDummyUserBob]] ([[User_talk:DTDummyUserBob|talk]]) 16:40, 10 March 2022 (UTC) <span class="mw-notalk" style="border: 1px solid black;">notalk after a comment, inline</span>
+
+<div class="mw-notalk" style="border: 1px solid black;">notalk between comments (e.g. <nowiki>{{outdent}}</nowiki>)</div>
+
+:: Comment 9. [[User:DTDummyUserEve|DTDummyUserEve]] ([[User_talk:DTDummyUserEve|talk]]) 16:50, 10 March 2022 (UTC)

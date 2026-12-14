@@ -1,0 +1,35 @@
+== multi signatures ==
+aaa '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 08:31, 25 January 2020 (UTC) amended! '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 08:41, 25 January 2020 (UTC)
+
+* bbb '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 08:32, 25 January 2020 (UTC)
+** ccc '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 08:33, 25 January 2020 (UTC) amended! '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 08:43, 25 January 2020 (UTC)
+
+multi-line top level '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 08:34, 25 January 2020 (UTC)
+
+ddd '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 08:34, 25 January 2020 (UTC)
+
+* eee '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 08:35, 25 January 2020 (UTC) amended! '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 08:45, 25 January 2020 (UTC)
+* fff '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 08:36, 25 January 2020 (UTC) also!
+* fff '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 08:37, 25 January 2020 (UTC) and ''also''!
+** multi-line reply '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 08:38, 25 January 2020 (UTC)
+** ggg '''[[User:Matma_Rex|Matma Rex]] | [[User_talk:Matma_Rex|talk]]''' 08:38, 25 January 2020 (UTC)
+
+== hello [[User:Matma_Rex|Matma Rex]] ([[User_talk:Matma_Rex|<font color="green">''talk''</font>]]) 18:27, 2 November 2020 (UTC) ==
+hello [[User:Matma_Rex|Matma Rex]] ([[User_talk:Matma_Rex|<font color="green">''talk''</font>]]) 18:28, 2 November 2020 (UTC)
+
+* Quoting another comment: <blockquote>bbb '''[[User:Bob|Bob]]''' 08:32, 25 January 2020 (UTC)</blockquote> [[User:Matma_Rex|Matma Rex]] ([[User_talk:Matma_Rex|<font color="green">''talk''</font>]]) 12:00, 3 November 2020 (UTC)
+* Quoting another comment, but without the right markup: <dl><dd>bbb '''[[User:Bob|Bob]]''' 08:32, 25 January 2020 (UTC)</dd></dl> [[User:Matma_Rex|Matma Rex]] ([[User_talk:Matma_Rex|<font color="green">''talk''</font>]]) 12:01, 3 November 2020 (UTC)
+* Quoting another comment inline: <q>bbb '''[[User:Bob|Bob]]''' 08:32, 25 January 2020 (UTC)</q>. [[User:Matma_Rex|Matma Rex]] ([[User_talk:Matma_Rex|<font color="green">''talk''</font>]]) 12:02, 3 November 2020 (UTC)
+* Quoting another comment inline, but without the right markup: "bbb '''[[User:Bob|Bob]]''' 08:32, 25 January 2020 (UTC)". [[User:Matma_Rex|Matma Rex]] ([[User_talk:Matma_Rex|<font color="green">''talk''</font>]]) 12:03, 3 November 2020 (UTC)
+
+Wrapped signature. <small>[[User:Matma_Rex|Matma Rex]] ([[User_talk:Matma_Rex|<font color="green">''talk''</font>]]) 18:29, 2 November 2020 (UTC)</small>
+
+Double wrapped signature. <sup><small>[[User:Matma_Rex|Matma Rex]] ([[User_talk:Matma_Rex|<font color="green">''talk''</font>]]) 18:30, 2 November 2020 (UTC)</small></sup>
+
+Double wrapped signature with inner trailing text. <sup><small>[[User:Matma_Rex|Matma Rex]] ([[User_talk:Matma_Rex|<font color="green">''talk''</font>]]) 18:31, 2 November 2020 (UTC)</small>text</sup>
+
+Double wrapped signature with outer trailing text. <sup><small>[[User:Matma_Rex|Matma Rex]] ([[User_talk:Matma_Rex|<font color="green">''talk''</font>]]) 18:32, 2 November 2020 (UTC)</small></sup>text
+
+Trailing tags. [[User:Matma_Rex|Matma Rex]] ([[User_talk:Matma_Rex|<font color="green">''talk''</font>]]) 18:33, 2 November 2020 (UTC)<span>foo</span>
+
+Trailing void tags (br). [[User:Matma_Rex|Matma Rex]] ([[User_talk:Matma_Rex|<font color="green">''talk''</font>]]) 18:33, 2 November 2020 (UTC)<br>
