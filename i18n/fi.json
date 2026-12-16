@@ -44,6 +44,7 @@
 	"discussiontools-emptystate-title-user-anon": "{{GENDER:|Tervetuloa}} tälle keskustelusivulle",
 	"discussiontools-emptystate-title-user-temp": "Aloita keskustelu {{GENDER:{{PAGENAME}}|käyttäjän}} {{PAGENAME}} kanssa.",
 	"discussiontools-error-comment-conflict": "{{GENDER:|Kommenttiasi}} ei voitu tallentaa, koska joku toinen kommentoi samaan aikaan. Kokeile uudestaan tai päivitä sivu nähdäksesi viimeisimmät kommentit.",
+	"discussiontools-error-autosave-not-restored": "{{GENDER:|Luonnoskommenttiasi}} ei voitu palauttaa virheen vuoksi.",
 	"discussiontools-error-comment-disappeared": "Sivulta ei löytynyt kommenttia, johon {{GENDER:|olet}} vastaamassa. Se on voitu poistaa tai siirtää toiselle sivulle.",
 	"discussiontools-error-comment-disappeared-reload": "Kokeile {{GENDER:|uudelleenladata}} sivu ja yritä uudelleen.",
 	"discussiontools-error-comment-is-transcluded": "”{{int:discussiontools-replylink}}”-linkkiä ei voida käyttää tähän viestiin vastaamiseen. {{GENDER:|Voit}} kuitenkin vastata koko sivun muokkaimella, jonka saat auki napsauttamalla ”$1”.",
