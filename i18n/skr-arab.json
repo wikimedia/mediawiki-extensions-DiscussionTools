@@ -11,6 +11,8 @@
 	"discussiontoolsdebug-pagetitle": "ورقہ عنوان",
 	"discussiontools-emptystate-button": "بحت شروع کرو",
 	"discussiontools-emptystate-desc": "[[{{MediaWiki:discussiontools-emptystate-link-talkpages}}|ڳالھ مہاڑ ورقے]] تے {{SITENAME}} تے مواد کوں ممکن حد تائیں بہتر بݨاوݨ کیتے لوک بحث کریندے ہن۔ {{GENDER:|تساں}} ایں ورقے تے [[:{{SUBJECTPAGENAME}}]] کوں چنگا بݨاوݨ دے طریقے بارے ٻیاں نال بحث  شروع کر سڳدے ہو۔",
+	"discussiontools-emptystate-title-user-anon": "{{GENDER:|جی آیاں کوں}} ایں بحث ورقے تے",
+	"discussiontools-emptystate-title-user-temp": "{{PAGENAME}} {{GENDER:{{PAGENAME}}|نال}} بحث شروع کرو",
 	"discussiontools-error-noswitchtove-table": "نحوی ٹیبل",
 	"discussiontools-error-noswitchtove-template": "نحوی سانچہ",
 	"discussiontools-findcomment-label-search": "ڳولو",
@@ -69,6 +71,9 @@
 	"discussiontools-topicsubscription-pager-page": "ورقہ",
 	"discussiontools-topicsubscription-pager-topic": "موضوع",
 	"discussiontools-topicsubscription-pager-unsubscribe-button": "اݨ سبسکرائب کرو",
+	"discussiontools-topicsubscription-preferences-editsubscriptions": "سبسکرپشناں ترمیم کرو",
+	"echo-category-title-dt-subscription": "بحث ورقہ {{PLURAL:$1|سبسکرپشن|سبسکرپشناں}}",
+	"echo-category-title-dt-subscription-archiving": "بحث ورقہ {{PLURAL:$1|محفوظ کرݨا}}",
 	"tag-discussiontools-newtopic": "نواں عنوان",
 	"tag-discussiontools-reply": "جواب"
 }
