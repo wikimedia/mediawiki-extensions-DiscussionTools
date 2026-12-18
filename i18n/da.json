@@ -41,6 +41,7 @@
 	"discussiontools-emptystate-title-user-anon": "{{GENDER:|Velkommen}} til denne diskussionsside",
 	"discussiontools-emptystate-title-user-temp": "Start en diskussion {{GENDER:{{PAGENAME}}|med}} {{PAGENAME}}",
 	"discussiontools-error-comment-conflict": "{{GENDER:|Dit}} indlæg kunne ikke gemmes, fordi en anden har lavet et indlæg samtidig med dig. Prøv venligst igen, eller genindlæs siden for at se de seneste indlæg.",
+	"discussiontools-error-autosave-not-restored": "{{GENDER:|Din}} kladdekommentar kunne ikke gendannes på grund af en fejl.",
 	"discussiontools-error-comment-disappeared": "Kunne ikke finde det indlæg som {{GENDER:|du}} svarer på på siden. Det kan være det er slettet eller flyttet til en anden side.",
 	"discussiontools-error-comment-disappeared-reload": "{{GENDER:|Genindlæs}} venligst siden og prøv igen.",
 	"discussiontools-error-comment-is-transcluded": "Linket \"{{int:discussiontools-replylink}}\" kan ikke bruges til at besvare dette indlæg. {{GENDER:|Brug}} venligst den normale sideeditor til at svare ved at klikke på \"$1\".",
