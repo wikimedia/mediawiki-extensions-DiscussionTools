@@ -92,7 +92,12 @@ class CommentFormatterTest extends IntegrationTestCase {
 		$qqxLang = $this->getServiceContainer()->getLanguageFactory()->getLanguage( 'qqx' );
 		$skin = $this->createMock( Skin::class );
 		$skin->method( 'getSkinName' )->willReturn( 'minerva' );
+		// MobileFrontend reads the parser output flags from the OutputPage
+		$mockOutputPage = $this->createMock( OutputPage::class );
+		$mockOutputPage->method( 'getMetadata' )->willReturn( new ParserOutput() );
+
 		$outputPage = $this->createMock( IContextSource::class );
+		$outputPage->method( 'getOutput' )->willReturn( $mockOutputPage );
 		$outputPage->method( 'getTitle' )->willReturn( $titleObj );
 		$outputPage->method( 'getUser' )->willReturn( $user );
 		$outputPage->method( 'getLanguage' )->willReturn( $qqxLang );
