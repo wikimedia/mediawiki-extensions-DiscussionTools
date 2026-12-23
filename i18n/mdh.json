@@ -5,10 +5,12 @@
 		]
 	},
 	"discussiontools-defaultsummary-reply": "Sawalan",
+	"discussiontools-newtopic-placeholder-title": "Pembitialan",
 	"discussiontools-replylink": "{{GENDER:|sawalan}}",
 	"discussiontools-replywidget-advanced": "Kaped pan",
 	"discussiontools-replywidget-cancel": "Batal",
 	"discussiontools-replywidget-mode-source": "Ebpunan",
+	"discussiontools-replywidget-placeholder-newtopic": "Kapemana",
 	"discussiontools-replywidget-placeholder-reply": "{{GENDER:|Sumpat}} kani {{BIDI:$1}}",
 	"discussiontools-replywidget-preview": "Papedsiling",
 	"discussiontools-replywidget-reply": "{{GENDER:|Sawalan}}",
