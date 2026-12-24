@@ -14,7 +14,7 @@
 	"discussiontools-defaultsummary-reply": "Erantzun",
 	"discussiontools-desc": "Eztabaida orrialdeak hobetzeko tresnak",
 	"discussiontools-emptystate-button": "Eztabaida berria hasi",
-	"discussiontools-emptystate-desc": "Eztabaida orrialde hau erabili dezakezu beste wikilariekin  [[:{{SUBJECTPAGENAME}}]] nola hobetu eztabaidatzeko.  [[{{MediaWiki:discussiontools-emptystate-link-talkpages}}|Ikasi gehiago eztabaida-orrien erabileraren inguruan]].",
+	"discussiontools-emptystate-desc": "Eztabaida orrialde hau erabil dezakezu beste lankideekin  [[:{{SUBJECTPAGENAME}}]] nola hobetu eztabaidatzeko.  [[{{MediaWiki:discussiontools-emptystate-link-talkpages}}|Ikasi gehiago eztabaida-orrien erabileraren inguruan]].",
 	"discussiontools-emptystate-desc-self": "{{SITENAME}} gunean dauden pertsonek orrialde hauek erabil ditzakete mezu publikoak uzteko zuri eta, honela, zuk mezu bat jasoko duzu. [[{{MediaWiki:discussiontools-emptystate-link-userpage}}|Ikasi gehiago orrialde honi buruz]].",
 	"discussiontools-emptystate-desc-user": "Orrialde hau erabili dezakezu [[:{{SUBJECTPAGENAME}}|{{PAGENAME}}]] lankidearekin eztabaida bat hasteko, publikoa izango dena eta edonork ikusteko aukera izango duena. [[{{MediaWiki:discussiontools-emptystate-link-userpage}}|Ikasi gehiago orrialde honen erabilerari buruz]].",
 	"discussiontools-emptystate-title": "Hasi eztabaida bat {{SUBJECTPAGENAME}} artikuluari buruz.",
