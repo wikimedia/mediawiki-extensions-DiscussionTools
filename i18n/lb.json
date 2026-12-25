@@ -175,6 +175,7 @@
 	"tag-discussiontools-edit": "Geännerte Kommentar",
 	"tag-discussiontools-newtopic": "Neie Sujet",
 	"tag-discussiontools-reply": "Äntwerten",
-	"tag-discussiontools-reply-description": "De Benotzer huet mam Diskussiouns-Geschier op e Kommentar geäntwert",
-	"tag-discussiontools-visual-description": "Diskussiouns-Funktioun war am visuelle Modus"
+	"tag-discussiontools-reply-description": "De Benotzer huet mat DiscussionTools op e Kommentar geäntwert",
+	"tag-discussiontools-source-description": "DiscussionTools war am Quelltextmodus",
+	"tag-discussiontools-visual-description": "DiscussionTools war am visuelle Modus"
 }
