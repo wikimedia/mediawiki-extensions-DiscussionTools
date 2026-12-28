@@ -60,6 +60,7 @@
 	"discussiontools-emptystate-title-user-anon": "{{GENDER:|}}Bienvenue sur cette page de discussion",
 	"discussiontools-emptystate-title-user-temp": "Démarrer une discussion avec {{GENDER:{{PAGENAME}}|}}{{PAGENAME}}",
 	"discussiontools-error-comment-conflict": "{{GENDER:|}}Votre commentaire n’a pas pu être enregistré parce que quelqu’un d’autre commentait en même temps que vous. Veuillez essayer à nouveau, ou bien recharger la page pour afficher les derniers commentaires.",
+	"discussiontools-error-autosave-not-restored": "Le brouillon de {{GENDER:|votre}} commentaire n'a pas pu être restauré en raison d'une erreur.",
 	"discussiontools-error-comment-disappeared": "Impossible de trouver le commentaire auquel {{GENDER:|}}vous répondez sur cette page. Il a peut-être été supprimé ou déplacé sur une autre page.",
 	"discussiontools-error-comment-disappeared-reload": "{{GENDER:|}}Veuillez recharger la page et essayer à nouveau.",
 	"discussiontools-error-comment-is-transcluded": "Le lien « {{int:discussiontools-replylink}} » ne peut pas être utilisé pour répondre à ce commentaire. Pour répondre, {{GENDER:|}}veuillez utiliser l’éditeur de la page complète en cliquant sur « $1 ».",
