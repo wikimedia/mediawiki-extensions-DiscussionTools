@@ -97,6 +97,7 @@
 	"discussiontools-pageframe-latestcomment-notopic": "Ultimo commento: $1 di $2",
 	"discussiontools-pagetitle-newtopic": "Inizia nuovo argomento su $1",
 	"discussiontools-pagetitle-reply": "Risposta su $1",
+	"discussiontools-permalink-button": "Copia link",
 	"discussiontools-permalink-comment-copied": "Collegamento al commento copiato negli appunti.",
 	"discussiontools-postedit-confirmation-published": "Il tuo commento è stato pubblicato.",
 	"discussiontools-postedit-confirmation-topicadded": "Il tuo argomento è stato aggiunto.",
