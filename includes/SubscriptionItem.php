@@ -2,7 +2,7 @@
 
 namespace MediaWiki\Extension\DiscussionTools;
 
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\User\UserIdentity;
 
 /**
